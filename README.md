@@ -14,6 +14,28 @@ Inspired by modern quick-commerce discovery layouts (Zepto/Blinkit) while mainta
 - **Real Android Device Demo Video & Screenshots (`/docs`):**
   - **Demo Video:** [docs/tapza_care_demo.mp4](file:///d:/TapzaCare/docs/tapza_care_demo.mp4)
   - **Screenshots & Walkthrough Guide:** [docs/ARCHITECTURE_AND_DEMO.md](file:///d:/TapzaCare/docs/ARCHITECTURE_AND_DEMO.md)
+- **Installable Android APK (GitHub Release):**
+  - **GitHub Releases Page:** https://github.com/i-nirbhay10/TapzaCare/releases/tag/v1.0.0
+  - **Direct APK Download:** https://github.com/i-nirbhay10/TapzaCare/releases/download/v1.0.0/TapzaCare-v1.0.0-release.apk
+
+---
+
+## 1.1 Download & Install Steps (Standalone Android APK)
+
+You can install and test **Tapza Care** directly on any Android phone without needing Android Studio, Node.js, or Metro Bundler:
+
+### Option A — Direct Install on an Android Phone
+1. Open the **[Tapza Care v1.0.0 GitHub Release](https://github.com/i-nirbhay10/TapzaCare/releases/tag/v1.0.0)** on your Android device (or download **[`TapzaCare-v1.0.0-release.apk`](https://github.com/i-nirbhay10/TapzaCare/releases/download/v1.0.0/TapzaCare-v1.0.0-release.apk)** directly).
+2. Tap the downloaded `TapzaCare-v1.0.0-release.apk` notification or open it from your **Files / Downloads** app.
+3. If prompted by Android (*"For your security, your phone is not allowed to install unknown apps from this source"*), tap **Settings → Allow from this source**, then tap **Install**.
+4. If Google Play Protect shows an *"Unrecognized app developer"* prompt (since the APK is signed with the evaluation release key), tap **More details → Install anyway**.
+5. Tap **Open** to launch **Tapza Care**. The bundled mock REST backend, all 16 local healthcare & Eid image assets, and `AsyncStorage` persistence work completely standalone offline and online.
+
+### Option B — Install via ADB from a Computer
+If your Android phone is connected via USB with **USB Debugging** enabled:
+```bash
+adb install -r TapzaCare-v1.0.0-release.apk
+```
 
 | Normal Day (`v104`) | Festival Day – Eid (`v302`) | Forced Failure (`HTTP 503`) | `HTTP 409` Slot Conflict | Medicine Reminders (`2/5 Taken`) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -213,21 +235,32 @@ Test suites located in `__tests__/`:
 
 ---
 
-## 13. Build APK Instructions
+## 13. Build APK & GitHub Release Instructions
 
-### Debug APK
+### Build Debug APK
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
 Output APK: `android/app/build/outputs/apk/debug/app-debug.apk`
 
-### Release APK
+### Build Standalone Installable Release APK
 ```bash
 cd android
-./gradlew assembleRelease
+./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
-Output APK: `android/app/build/outputs/apk/release/app-release.apk`
+Output APK: `android/app/build/outputs/apk/release/app-release.apk` (also copied to root as `TapzaCare-v1.0.0-release.apk`).
+
+### Attach APK to a GitHub Release
+1. Via **GitHub CLI (`gh`)**:
+   ```bash
+   git tag v1.0.0
+   git push origin main --tags
+   gh release create v1.0.0 TapzaCare-v1.0.0-release.apk --title "Tapza Care v1.0.0 (Android Release APK)" --notes "Standalone installable Android Release APK for Tapza Care with Normal Day & Eid Festival configs, booking conflict simulation, and daily medicine reminders."
+   ```
+2. Or via **GitHub Web UI**:
+   - Go to https://github.com/i-nirbhay10/TapzaCare/releases/new
+   - Choose tag `v1.0.0`, title **`Tapza Care v1.0.0`**, and drag-and-drop `TapzaCare-v1.0.0-release.apk` (located in the project root `d:\TapzaCare\TapzaCare-v1.0.0-release.apk`) into the **Attach binaries** box, then click **Publish release**.
 
 ---
 
