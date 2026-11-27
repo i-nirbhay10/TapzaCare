@@ -191,9 +191,9 @@ export const HomeScreen: React.FC = () => {
           renderItem={renderSectionItem}
           showsVerticalScrollIndicator={false}
           removeClippedSubviews={false}
-          initialNumToRender={4}
-          maxToRenderPerBatch={4}
-          windowSize={7}
+          initialNumToRender={8}
+          maxToRenderPerBatch={8}
+          windowSize={11}
           onScroll={Animated.event(
             [{ nativeEvent: { contentOffset: { y: scrollY } } }],
             { useNativeDriver: true },

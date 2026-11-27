@@ -9,8 +9,15 @@ Inspired by modern quick-commerce discovery layouts (Zepto/Blinkit) while mainta
 ## 1. Project Overview
 
 - **Application Name:** Tapza Care (`com.tapzacare`)
-- **Target Audience:** Indian patients and families, senior citizens (48pt+ touch targets, high-contrast typography, Android OS font scaling support), and multilingual users (**English**, **हिन्दी / Hindi**, **తెలుగు / Telugu**).
+- **Target Audience:** Indian patients and families, senior citizens, and multilingual users (**English**, **हिन्दी / Hindi**, **తెలుగు / Telugu**).
 - **Core Architectural Highlight:** The entire Home experience, Header, and Bottom Tab navigation are driven dynamically by `GET /config` (`LayoutConfig`), supporting live runtime switching between **Normal Day** (`v104` in [normalConfig.ts](file:///d:/TapzaCare/src/api/mock/configs/normalConfig.ts)) and **Festival Day – Eid** (`v302` in [eidConfig.ts](file:///d:/TapzaCare/src/api/mock/configs/eidConfig.ts)) without any code modifications.
+- **Real Android Device Demo Video & Screenshots (`/docs`):**
+  - **Demo Video:** [docs/tapza_care_demo.mp4](file:///d:/TapzaCare/docs/tapza_care_demo.mp4)
+  - **Screenshots & Walkthrough Guide:** [docs/ARCHITECTURE_AND_DEMO.md](file:///d:/TapzaCare/docs/ARCHITECTURE_AND_DEMO.md)
+
+| Normal Day (`v104`) | Festival Day – Eid (`v302`) | Forced Failure (`HTTP 503`) | `HTTP 409` Slot Conflict | Medicine Reminders (`2/5 Taken`) |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Normal Home](./docs/screenshots/01_home_normal_theme.png) | ![Eid Home](./docs/screenshots/03_home_eid_festival_theme.png) | ![Forced Failure](./docs/screenshots/06_booking_forced_failure_error.png) | ![409 Conflict](./docs/screenshots/09_slot_sheet_409_conflict.png) | ![Reminders](./docs/screenshots/12_medicine_reminders_schedule_taken.png) |
 
 ---
 
