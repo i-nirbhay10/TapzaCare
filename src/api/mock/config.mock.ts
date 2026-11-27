@@ -1,0 +1,625 @@
+import { ConfigVariant, LayoutConfig } from '../../types/config.types';
+
+export const NORMAL_LAYOUT_CONFIG: LayoutConfig = {
+  version: 104,
+  theme: {
+    primary: '#0F766E',
+    secondary: '#14B8A6',
+    background: '#F7FAF8',
+    surface: '#FFFFFF',
+    textPrimary: '#1E293B',
+    textSecondary: '#64748B',
+    accent: '#EA580C',
+  },
+  tabs: [
+    {
+      id: 'tab_home',
+      label: 'Home',
+      icon: 'home',
+      screen: 'home',
+    },
+    {
+      id: 'tab_bookings',
+      label: 'Bookings',
+      icon: 'calendar',
+      screen: 'bookings',
+    },
+    {
+      id: 'tab_prescriptions',
+      label: 'Prescriptions',
+      icon: 'prescription',
+      screen: 'prescriptions',
+    },
+    {
+      id: 'tab_profile',
+      label: 'Profile',
+      icon: 'user',
+      screen: 'profile',
+    },
+  ],
+  sections: [
+    {
+      id: 'sec_hero_normal',
+      type: 'hero_banner',
+      background: {
+        kind: 'gradient',
+        value: 'linear-gradient(135deg, #E6FFFA 0%, #CCFBF1 100%)',
+      },
+      items: [
+        {
+          id: 'hero_1',
+          patientName: 'Ramesh Verma',
+          subtitle:
+            'Same-day specialist consultations, lab tests at home, and family medicine reminders across Hyderabad.',
+          ctaLabel: 'Book a Doctor',
+          ctaTarget: 'doctors',
+          locationLabel: 'Tapza Care Clinic, Banjara Hills, Hyderabad',
+          badgeText: '15-Min Care Support',
+          highlightMetric: '4.9★ Rated by 25,000+ Hyderabad Families',
+          artworkType: 'medical_shield',
+        },
+      ],
+    },
+    {
+      id: 'sec_categories_normal',
+      type: 'category_chips',
+      title: 'Browse Care Categories',
+      background: {
+        kind: 'color',
+        value: '#FFFFFF',
+      },
+      items: [
+        {
+          id: 'cat_consult',
+          label: 'Consult',
+          icon: 'stethoscope',
+          specialtyFilter: 'All',
+          badge: 'Fast',
+        },
+        {
+          id: 'cat_lab',
+          label: 'Lab Tests',
+          icon: 'lab',
+          specialtyFilter: 'General Physician',
+        },
+        {
+          id: 'cat_pharmacy',
+          label: 'Pharmacy',
+          icon: 'pharmacy',
+        },
+        {
+          id: 'cat_vaccines',
+          label: 'Vaccines',
+          icon: 'vaccine',
+          specialtyFilter: 'General Physician',
+        },
+        {
+          id: 'cat_dental',
+          label: 'Dental',
+          icon: 'dental',
+        },
+        {
+          id: 'cat_packages',
+          label: 'Health Packages',
+          icon: 'package',
+          badge: 'Save 20%',
+        },
+      ],
+    },
+    {
+      id: 'sec_quick_actions_normal',
+      type: 'quick_actions',
+      title: 'Quick Care Actions',
+      background: {
+        kind: 'color',
+        value: '#F0FDF4',
+      },
+      items: [
+        {
+          id: 'qa_book',
+          title: 'Book a Doctor',
+          subtitle: 'In-clinic & video slots',
+          icon: 'stethoscope',
+          target: 'book_doctor',
+          accentColor: '#0F766E',
+        },
+        {
+          id: 'qa_prescriptions',
+          title: 'Prescriptions',
+          subtitle: 'Digital records & Rx',
+          icon: 'prescription',
+          target: 'prescriptions',
+          accentColor: '#0369A1',
+        },
+        {
+          id: 'qa_reminders',
+          title: 'Medicine Reminders',
+          subtitle: 'Morning & night tracker',
+          icon: 'bell',
+          target: 'medicine_reminders',
+          accentColor: '#EA580C',
+        },
+        {
+          id: 'qa_family',
+          title: 'Family Members',
+          subtitle: 'Parents & dependents',
+          icon: 'family',
+          target: 'family_members',
+          accentColor: '#7C3AED',
+        },
+      ],
+    },
+    {
+      id: 'sec_offer_normal',
+      type: 'offer_strip',
+      background: {
+        kind: 'gradient',
+        value: 'linear-gradient(90deg, #0F766E 0%, #115E59 100%)',
+      },
+      items: [
+        {
+          id: 'offer_1',
+          title: 'Complete your health checkup and get 15% off.',
+          subtitle:
+            'Free home sample collection in Banjara Hills, Jubilee Hills & Madhapur.',
+          code: 'CARE15',
+          icon: 'shield',
+          ctaLabel: 'Book Checkup',
+          ctaTarget: 'doctors',
+        },
+      ],
+    },
+    {
+      id: 'sec_services_normal',
+      type: 'service_grid',
+      title: 'Essential Healthcare Services',
+      subtitle: 'Transparent INR pricing at Tapza Care Clinic, Hyderabad',
+      background: {
+        kind: 'color',
+        value: '#FFFFFF',
+      },
+      items: [
+        {
+          id: 'srv_general',
+          name: 'General Consultation',
+          priceInr: 299,
+          originalPriceInr: 450,
+          icon: 'stethoscope',
+          promoBadge: 'Popular',
+          durationLabel: '15 mins',
+          specialtyFilter: 'General Physician',
+        },
+        {
+          id: 'srv_blood',
+          name: 'Blood Test (CBC + Sugar)',
+          priceInr: 499,
+          originalPriceInr: 699,
+          icon: 'lab',
+          promoBadge: 'Home Visit',
+          durationLabel: 'Report in 6h',
+        },
+        {
+          id: 'srv_fullbody',
+          name: 'Full Body Checkup',
+          priceInr: 999,
+          originalPriceInr: 1499,
+          icon: 'package',
+          promoBadge: '65+ Tests',
+          durationLabel: 'Fasting req.',
+        },
+        {
+          id: 'srv_dental',
+          name: 'Dental Consultation',
+          priceInr: 399,
+          icon: 'dental',
+          durationLabel: '30 mins',
+        },
+        {
+          id: 'srv_vaccine',
+          name: 'Adult Flu Vaccination',
+          priceInr: 599,
+          icon: 'vaccine',
+          promoBadge: 'Safe Care',
+          durationLabel: 'In-Clinic',
+        },
+        {
+          id: 'srv_pharmacy',
+          name: 'Pharmacy Services',
+          priceInr: 199,
+          icon: 'pharmacy',
+          promoBadge: '2-Hr Delivery',
+          durationLabel: 'Doorstep',
+        },
+      ],
+    },
+    {
+      id: 'sec_doctors_normal',
+      type: 'doctor_carousel',
+      title: 'Top Specialists at Tapza Care, Hyderabad',
+      subtitle: 'Senior doctors speaking English, Hindi & Telugu',
+      background: {
+        kind: 'image',
+        value:
+          'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80',
+      },
+      items: [
+        {
+          id: 'car_doc_1',
+          doctorId: 'doctor_1',
+          name: 'Dr. Ananya Reddy',
+          specialty: 'Cardiologist',
+          consultationFee: 699,
+          languages: ['English', 'Telugu', 'Hindi'],
+          nextAvailableSlot: 'Today, 10:00 AM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 14,
+          rating: 4.9,
+          clinicArea: 'Banjara Hills, Hyderabad',
+        },
+        {
+          id: 'car_doc_2',
+          doctorId: 'doctor_2',
+          name: 'Dr. Rahul Sharma',
+          specialty: 'General Physician',
+          consultationFee: 399,
+          languages: ['Hindi', 'English', 'Telugu'],
+          nextAvailableSlot: 'Today, 09:30 AM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 11,
+          rating: 4.8,
+          clinicArea: 'Jubilee Hills, Hyderabad',
+        },
+        {
+          id: 'car_doc_3',
+          doctorId: 'doctor_3',
+          name: 'Dr. Priya Nair',
+          specialty: 'Dermatologist',
+          consultationFee: 549,
+          languages: ['English', 'Hindi'],
+          nextAvailableSlot: 'Today, 12:30 PM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 9,
+          rating: 4.9,
+          clinicArea: 'Madhapur, Hyderabad',
+        },
+        {
+          id: 'car_doc_4',
+          doctorId: 'doctor_4',
+          name: 'Dr. Arjun Rao',
+          specialty: 'Orthopedic Specialist',
+          consultationFee: 649,
+          languages: ['Telugu', 'English', 'Hindi'],
+          nextAvailableSlot: 'Today, 04:00 PM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 16,
+          rating: 4.9,
+          clinicArea: 'Banjara Hills, Hyderabad',
+        },
+      ],
+    },
+  ],
+};
+
+export const DIWALI_LAYOUT_CONFIG: LayoutConfig = {
+  version: 208,
+  theme: {
+    primary: '#B45309',
+    secondary: '#D97706',
+    background: '#FFFBEB',
+    surface: '#FFFFFF',
+    textPrimary: '#292524',
+    textSecondary: '#78716C',
+    accent: '#C2410C',
+    festival: {
+      name: 'Diwali Festival',
+      greeting:
+        'Shubh Deepavali! Celebrate the Festival of Lights with healthy hearts & happy elders.',
+      bannerImageUrl:
+        'https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?auto=format&fit=crop&w=1000&q=80',
+    },
+  },
+  tabs: [
+    {
+      id: 'tab_home_festive',
+      label: 'Diwali Care',
+      icon: 'sparkles',
+      screen: 'home',
+    },
+    {
+      id: 'tab_prescriptions_festive',
+      label: 'Medicines',
+      icon: 'prescription',
+      screen: 'prescriptions',
+    },
+    {
+      id: 'tab_bookings_festive',
+      label: 'Visits',
+      icon: 'calendar',
+      screen: 'bookings',
+    },
+    {
+      id: 'tab_profile_festive',
+      label: 'Family',
+      icon: 'user',
+      screen: 'profile',
+    },
+  ],
+  sections: [
+    {
+      id: 'sec_hero_diwali',
+      type: 'hero_banner',
+      background: {
+        kind: 'gradient',
+        value:
+          'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 55%, #FFEDD5 100%)',
+      },
+      items: [
+        {
+          id: 'hero_diwali_1',
+          patientName: 'Ramesh Verma',
+          subtitle:
+            'Gift your parents complete peace of mind this Deepavali with priority senior checkups & festive wellness packages.',
+          ctaLabel: 'Book Festive Checkup',
+          ctaTarget: 'doctors',
+          locationLabel: 'Tapza Care Clinic, Hyderabad (Open All Diwali Week)',
+          badgeText: 'Shubh Deepavali Special',
+          highlightMetric: 'Flat 25% Festive Concession for Senior Citizens',
+          artworkType: 'diwali_lamp',
+        },
+      ],
+    },
+    {
+      id: 'sec_offer_diwali',
+      type: 'offer_strip',
+      background: {
+        kind: 'gradient',
+        value: 'linear-gradient(90deg, #9A3412 0%, #B45309 100%)',
+      },
+      items: [
+        {
+          id: 'offer_diwali_1',
+          title:
+            'Diwali Parivaar Suraksha: Flat 25% OFF on Family Full Body Checkups!',
+          subtitle:
+            'Includes HbA1c sugar profile, lipid panel & free cardiologist review.',
+          code: 'DIWALI25',
+          icon: 'sparkles',
+          ctaLabel: 'Claim Offer',
+          ctaTarget: 'doctors',
+        },
+      ],
+    },
+    {
+      id: 'sec_quick_actions_diwali',
+      type: 'quick_actions',
+      title: 'Festive Care & Elder Support',
+      background: {
+        kind: 'color',
+        value: '#FFF7ED',
+      },
+      items: [
+        {
+          id: 'qa_diwali_book',
+          title: 'Book a Doctor',
+          subtitle: 'Priority Diwali slots',
+          icon: 'stethoscope',
+          target: 'book_doctor',
+          accentColor: '#B45309',
+        },
+        {
+          id: 'qa_diwali_reminders',
+          title: 'Medicine Reminders',
+          subtitle: 'Never miss festive doses',
+          icon: 'bell',
+          target: 'medicine_reminders',
+          accentColor: '#C2410C',
+        },
+        {
+          id: 'qa_diwali_prescriptions',
+          title: 'Prescriptions',
+          subtitle: 'Instant refill & records',
+          icon: 'prescription',
+          target: 'prescriptions',
+          accentColor: '#0F766E',
+        },
+        {
+          id: 'qa_diwali_family',
+          title: 'Family Members',
+          subtitle: 'Parents wellness profiles',
+          icon: 'family',
+          target: 'family_members',
+          accentColor: '#7C2D12',
+        },
+      ],
+    },
+    {
+      id: 'sec_doctors_diwali',
+      type: 'doctor_carousel',
+      title: 'Festive Priority Specialists — Hyderabad',
+      subtitle: 'Available for cardiac, diabetes, breathing & joint care',
+      background: {
+        kind: 'gradient',
+        value: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
+      },
+      items: [
+        {
+          id: 'car_diwali_doc_1',
+          doctorId: 'doctor_1',
+          name: 'Dr. Ananya Reddy',
+          specialty: 'Cardiologist',
+          consultationFee: 599,
+          languages: ['English', 'Telugu', 'Hindi'],
+          nextAvailableSlot: 'Today, 10:00 AM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 14,
+          rating: 4.9,
+          clinicArea: 'Banjara Hills, Hyderabad',
+        },
+        {
+          id: 'car_diwali_doc_2',
+          doctorId: 'doctor_2',
+          name: 'Dr. Rahul Sharma',
+          specialty: 'General Physician',
+          consultationFee: 299,
+          languages: ['Hindi', 'English', 'Telugu'],
+          nextAvailableSlot: 'Today, 09:30 AM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 11,
+          rating: 4.8,
+          clinicArea: 'Jubilee Hills, Hyderabad',
+        },
+        {
+          id: 'car_diwali_doc_3',
+          doctorId: 'doctor_3',
+          name: 'Dr. Priya Nair',
+          specialty: 'Dermatologist',
+          consultationFee: 499,
+          languages: ['English', 'Hindi'],
+          nextAvailableSlot: 'Today, 12:30 PM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 9,
+          rating: 4.9,
+          clinicArea: 'Madhapur, Hyderabad',
+        },
+        {
+          id: 'car_diwali_doc_4',
+          doctorId: 'doctor_4',
+          name: 'Dr. Arjun Rao',
+          specialty: 'Orthopedic Specialist',
+          consultationFee: 549,
+          languages: ['Telugu', 'English', 'Hindi'],
+          nextAvailableSlot: 'Today, 04:00 PM',
+          avatarUrl:
+            'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
+          experienceYears: 16,
+          rating: 4.9,
+          clinicArea: 'Banjara Hills, Hyderabad',
+        },
+      ],
+    },
+    {
+      id: 'sec_services_diwali',
+      type: 'service_grid',
+      title: 'Diwali Special Wellness Packages',
+      subtitle: 'Curated festive health checks for the entire family',
+      background: {
+        kind: 'image',
+        value:
+          'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1000&q=80',
+      },
+      items: [
+        {
+          id: 'srv_diwali_family',
+          name: 'Diwali Family Wellness Pack',
+          priceInr: 749,
+          originalPriceInr: 1299,
+          icon: 'package',
+          promoBadge: 'Diwali 25% Off',
+          durationLabel: 'For 2 Adults',
+          specialtyFilter: 'General Physician',
+        },
+        {
+          id: 'srv_diwali_heart',
+          name: 'Senior Heart & Sugar Check',
+          priceInr: 599,
+          originalPriceInr: 899,
+          icon: 'heart',
+          promoBadge: 'Elder Care',
+          durationLabel: 'ECG + HbA1c',
+          specialtyFilter: 'Cardiologist',
+        },
+        {
+          id: 'srv_diwali_detox',
+          name: 'Post-Festive Sugar & Lipid Lab',
+          priceInr: 449,
+          originalPriceInr: 699,
+          icon: 'lab',
+          promoBadge: 'Home Sample',
+          durationLabel: 'Report in 6h',
+        },
+        {
+          id: 'srv_diwali_resp',
+          name: 'Smoke & Allergy Consult',
+          priceInr: 249,
+          originalPriceInr: 399,
+          icon: 'stethoscope',
+          promoBadge: 'Festive Relief',
+          durationLabel: '15 mins',
+          specialtyFilter: 'General Physician',
+        },
+        {
+          id: 'srv_diwali_skin',
+          name: 'Festive Skin & Burn Care',
+          priceInr: 399,
+          icon: 'dental',
+          promoBadge: 'Instant Slot',
+          durationLabel: '20 mins',
+          specialtyFilter: 'Dermatologist',
+        },
+        {
+          id: 'srv_diwali_ortho',
+          name: 'Elder Joint & Knee Care',
+          priceInr: 499,
+          icon: 'shield',
+          promoBadge: 'Senior Special',
+          durationLabel: '30 mins',
+          specialtyFilter: 'Orthopedic Specialist',
+        },
+      ],
+    },
+    {
+      id: 'sec_categories_diwali',
+      type: 'category_chips',
+      title: 'Explore All Care Departments',
+      background: {
+        kind: 'color',
+        value: '#FFFFFF',
+      },
+      items: [
+        {
+          id: 'cat_d_packages',
+          label: 'Health Packages',
+          icon: 'sparkles',
+          badge: 'Diwali',
+        },
+        {
+          id: 'cat_d_consult',
+          label: 'Consult',
+          icon: 'stethoscope',
+          specialtyFilter: 'All',
+        },
+        {
+          id: 'cat_d_lab',
+          label: 'Lab Tests',
+          icon: 'lab',
+        },
+        {
+          id: 'cat_d_pharmacy',
+          label: 'Pharmacy',
+          icon: 'pharmacy',
+        },
+        {
+          id: 'cat_d_vaccines',
+          label: 'Vaccines',
+          icon: 'vaccine',
+        },
+        {
+          id: 'cat_d_dental',
+          label: 'Dental',
+          icon: 'dental',
+        },
+      ],
+    },
+  ],
+};
+
+export function getMockConfigByVariant(variant: ConfigVariant): LayoutConfig {
+  return variant === 'diwali' ? DIWALI_LAYOUT_CONFIG : NORMAL_LAYOUT_CONFIG;
+}

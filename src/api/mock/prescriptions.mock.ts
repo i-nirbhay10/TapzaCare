@@ -1,0 +1,118 @@
+import { Prescription } from '../../types/prescription.types';
+
+export const MOCK_PRESCRIPTIONS: Prescription[] = [
+  {
+    id: 'rx_hyd_101',
+    doctorId: 'doctor_1',
+    doctorName: 'Dr. Ananya Reddy',
+    doctorSpecialty: 'Cardiologist',
+    clinicName: 'Tapza Care Clinic, Hyderabad',
+    clinicAddress: 'Plot 42, Road No. 12, Banjara Hills, Hyderabad',
+    issueDate: '2026-11-25',
+    diagnosis: 'Essential Hypertension & Preventive Lipid Management',
+    notes:
+      'Monitor blood pressure every morning before breakfast. Reduce dietary salt and walk 25 minutes daily.',
+    medicines: [
+      {
+        id: 'med_telma_40',
+        name: 'Telmisartan (Telma 40mg)',
+        dose: '1 Tablet (40 mg) — After Breakfast',
+        days: 30,
+        timing: ['morning'],
+        instructions: 'Take with warm water after morning meal',
+      },
+      {
+        id: 'med_ecosprin_75',
+        name: 'Aspirin Gastro-Resistant (Ecosprin 75mg)',
+        dose: '1 Tablet (75 mg) — After Lunch',
+        days: 30,
+        timing: ['afternoon'],
+        instructions: 'Do not take on an empty stomach',
+      },
+      {
+        id: 'med_atorva_10',
+        name: 'Atorvastatin (Atorva 10mg)',
+        dose: '1 Tablet (10 mg) — Before Sleep',
+        days: 30,
+        timing: ['night'],
+        instructions: 'Take at night after dinner',
+      },
+      {
+        id: 'med_cardace_2_5',
+        name: 'Ramipril (Cardace 2.5mg)',
+        dose: '1 Capsule (2.5 mg) — Morning & Night',
+        days: 15,
+        timing: ['morning', 'night'],
+        instructions: 'Twice daily after food (Morning and Night tracked separately)',
+      },
+    ],
+  },
+  {
+    id: 'rx_hyd_102',
+    doctorId: 'doctor_2',
+    doctorName: 'Dr. Rahul Sharma',
+    doctorSpecialty: 'General Physician',
+    clinicName: 'Tapza Care Clinic, Hyderabad',
+    clinicAddress: 'Road No. 36, Jubilee Hills, Hyderabad',
+    issueDate: '2026-11-20',
+    diagnosis: 'Type-2 Diabetes Mellitus & Vitamin D3 Deficiency',
+    notes:
+      'Maintain regular meal timings. Repeat fasting blood glucose after 14 days.',
+    medicines: [
+      {
+        id: 'med_glycomet_500',
+        name: 'Metformin SR (Glycomet-GP 1/500)',
+        dose: '1 Tablet (500 mg) — Twice Daily',
+        days: 30,
+        timing: ['morning', 'night'],
+        instructions: 'Take 15 minutes before breakfast and dinner',
+      },
+      {
+        id: 'med_shelcal_500',
+        name: 'Calcium + Vitamin D3 (Shelcal 500)',
+        dose: '1 Tablet — Afternoon',
+        days: 30,
+        timing: ['afternoon'],
+        instructions: 'Take after lunch with a full glass of water',
+      },
+      {
+        id: 'med_neurobion_forte',
+        name: 'Vitamin B-Complex (Neurobion Forte)',
+        dose: '1 Tablet — Night',
+        days: 20,
+        timing: ['night'],
+        instructions: 'Take after dinner',
+      },
+    ],
+  },
+  {
+    id: 'rx_hyd_103',
+    doctorId: 'doctor_4',
+    doctorName: 'Dr. Arjun Rao',
+    doctorSpecialty: 'Orthopedic Specialist',
+    clinicName: 'Tapza Care Clinic, Hyderabad',
+    clinicAddress: 'Plot 42, Road No. 12, Banjara Hills, Hyderabad',
+    issueDate: '2026-11-12',
+    diagnosis: 'Mild Knee Osteoarthritis & Joint Stiffness',
+    notes:
+      'Use warm knee compress in the morning. Avoid sitting cross-legged on the floor.',
+    medicines: [
+      {
+        id: 'med_cartigen_duo',
+        name: 'Glucosamine & Diacerein (Cartigen Duo)',
+        dose: '1 Tablet — Morning & Night',
+        days: 21,
+        timing: ['morning', 'night'],
+        instructions: 'Take after meals',
+      },
+      {
+        id: 'med_pan_d',
+        name: 'Pantoprazole (Pan-40)',
+        dose: '1 Tablet — Morning Empty Stomach',
+        days: 10,
+        timing: ['morning'],
+        instructions: '30 minutes before breakfast',
+      },
+    ],
+  },
+];
