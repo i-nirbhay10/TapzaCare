@@ -21,10 +21,7 @@ export const RootNavigator: React.FC = () => {
 
   return (
     <ThemeProvider remoteTheme={activeConfig.theme}>
-      <StatusBar
-        barStyle="dark-content"
-        backgroundColor={activeConfig.theme.surface}
-      />
+      <StatusBar barStyle="dark-content" />
       <NavigationContainer>
         <Stack.Navigator
           initialRouteName="MainTabs"

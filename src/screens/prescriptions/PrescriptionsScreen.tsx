@@ -104,7 +104,7 @@ export const PrescriptionsScreen: React.FC = () => {
                   }}
                 />
               </View>
-            ) : null
+            ) : undefined
           }
         />
       )}
