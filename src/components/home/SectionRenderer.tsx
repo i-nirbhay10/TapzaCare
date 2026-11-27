@@ -12,8 +12,12 @@ import {
   QuickActionTarget,
   ServiceGridItem,
   ServiceGridSection,
+  SupportedSectionType,
 } from '../../types/config.types';
-import { validateSectionConfig } from '../../utils/configValidator';
+import {
+  isSupportedSectionType,
+  validateSectionConfig,
+} from '../../utils/configValidator';
 import { CategoryChips } from './CategoryChips';
 import { DoctorCarousel } from './DoctorCarousel';
 import { HeroBanner } from './HeroBanner';
@@ -37,87 +41,97 @@ export interface SectionRendererProps extends SectionRendererCallbacks {
   scrollY?: Animated.Value;
 }
 
+type RegistryRenderer = (props: SectionRendererProps) => React.ReactElement | null;
+
 /**
- * Config-driven dynamic section dispatcher.
- * Safely validates the section structure and switches on `section.type`.
- * Unknown or malformed section types safely return `null` without crashing.
+ * Strongly-typed Section Registry mapping each supported remote section type
+ * to its corresponding reusable presentation component.
  */
-export const SectionRenderer: React.FC<SectionRendererProps> = ({
-  section,
-  index = 0,
-  scrollY,
-  onBookDoctorPress,
-  onSearchPress,
-  onSelectCategory,
-  onQuickActionPress,
-  onSelectService,
-  onSelectDoctor,
-  onOfferPress,
-}) => {
+export const SECTION_REGISTRY: Record<SupportedSectionType, RegistryRenderer> = {
+  hero_banner: ({
+    section,
+    index,
+    scrollY,
+    onBookDoctorPress,
+    onSearchPress,
+  }) => (
+    <HeroBanner
+      section={section as HeroBannerSection}
+      index={index}
+      scrollY={scrollY}
+      onBookDoctorPress={onBookDoctorPress}
+      onSearchPress={onSearchPress}
+    />
+  ),
+
+  category_chips: ({ section, index, onSelectCategory }) => (
+    <CategoryChips
+      section={section as CategoryChipsSection}
+      index={index}
+      onSelectCategory={onSelectCategory}
+    />
+  ),
+
+  quick_actions: ({ section, index, onQuickActionPress }) => (
+    <QuickActions
+      section={section as QuickActionsSection}
+      index={index}
+      onActionPress={onQuickActionPress}
+    />
+  ),
+
+  service_grid: ({ section, index, onSelectService }) => (
+    <ServiceGrid
+      section={section as ServiceGridSection}
+      index={index}
+      onSelectService={onSelectService}
+    />
+  ),
+
+  doctor_carousel: ({
+    section,
+    index,
+    onSelectDoctor,
+    onBookDoctorPress,
+  }) => (
+    <DoctorCarousel
+      section={section as DoctorCarouselSection}
+      index={index}
+      onSelectDoctor={onSelectDoctor}
+      onViewAllPress={onBookDoctorPress}
+    />
+  ),
+
+  offer_strip: ({ section, index, onOfferPress }) => (
+    <OfferStrip
+      section={section as OfferStripSection}
+      index={index}
+      onOfferPress={onOfferPress}
+    />
+  ),
+};
+
+/**
+ * Config-driven dynamic section dispatcher using SECTION_REGISTRY.
+ * - Respects optional `section.visible === false`
+ * - Validates section structure before rendering
+ * - Safely returns `null` for unknown or malformed section types without crashing
+ */
+export const SectionRenderer: React.FC<SectionRendererProps> = props => {
+  const { section } = props;
+
   if (!validateSectionConfig(section)) {
     return null;
   }
 
-  switch (section.type) {
-    case 'hero_banner':
-      return (
-        <HeroBanner
-          section={section as HeroBannerSection}
-          index={index}
-          scrollY={scrollY}
-          onBookDoctorPress={onBookDoctorPress}
-          onSearchPress={onSearchPress}
-        />
-      );
-
-    case 'category_chips':
-      return (
-        <CategoryChips
-          section={section as CategoryChipsSection}
-          index={index}
-          onSelectCategory={onSelectCategory}
-        />
-      );
-
-    case 'quick_actions':
-      return (
-        <QuickActions
-          section={section as QuickActionsSection}
-          index={index}
-          onActionPress={onQuickActionPress}
-        />
-      );
-
-    case 'service_grid':
-      return (
-        <ServiceGrid
-          section={section as ServiceGridSection}
-          index={index}
-          onSelectService={onSelectService}
-        />
-      );
-
-    case 'doctor_carousel':
-      return (
-        <DoctorCarousel
-          section={section as DoctorCarouselSection}
-          index={index}
-          onSelectDoctor={onSelectDoctor}
-          onViewAllPress={onBookDoctorPress}
-        />
-      );
-
-    case 'offer_strip':
-      return (
-        <OfferStrip
-          section={section as OfferStripSection}
-          index={index}
-          onOfferPress={onOfferPress}
-        />
-      );
-
-    default:
-      // Safely ignore unknown remote section types without crashing
-      return null;
+  if (section.visible === false) {
+    return null;
   }
+
+  if (!isSupportedSectionType(section.type)) {
+    return null;
+  }
+
+  const renderComponent = SECTION_REGISTRY[section.type];
+  return renderComponent(props);
 };

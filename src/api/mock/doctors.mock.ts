@@ -20,8 +20,7 @@ export const MOCK_DOCTORS: Doctor[] = [
     languages: ['English', 'Telugu', 'Hindi'],
     rating: 4.9,
     reviewCount: 412,
-    avatarUrl:
-      'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'doctor_ananya',
     nextAvailableLabel: 'Today, 10:00 AM',
     isAvailableToday: true,
     clinic: {
@@ -46,8 +45,7 @@ export const MOCK_DOCTORS: Doctor[] = [
     languages: ['Hindi', 'English', 'Telugu'],
     rating: 4.8,
     reviewCount: 628,
-    avatarUrl:
-      'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'doctor_rahul',
     nextAvailableLabel: 'Today, 09:30 AM',
     isAvailableToday: true,
     clinic: {
@@ -72,8 +70,7 @@ export const MOCK_DOCTORS: Doctor[] = [
     languages: ['English', 'Hindi'],
     rating: 4.9,
     reviewCount: 289,
-    avatarUrl:
-      'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'doctor_priya',
     nextAvailableLabel: 'Today, 12:30 PM',
     isAvailableToday: true,
     clinic: {
@@ -98,8 +95,7 @@ export const MOCK_DOCTORS: Doctor[] = [
     languages: ['Telugu', 'English', 'Hindi'],
     rating: 4.9,
     reviewCount: 519,
-    avatarUrl:
-      'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
+    avatarUrl: 'doctor_arjun',
     nextAvailableLabel: 'Today, 04:00 PM',
     isAvailableToday: true,
     clinic: {

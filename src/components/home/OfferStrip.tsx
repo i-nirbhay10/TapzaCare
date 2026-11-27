@@ -18,7 +18,9 @@ export interface OfferStripProps {
 export const OfferStrip: React.FC<OfferStripProps> = React.memo(
   ({ section, index = 0, onOfferPress }) => {
     const theme = useAppTheme();
-    const rawItem = section.items[0] as OfferStripItem | undefined;
+    const rawItem = Array.isArray(section.items)
+      ? (section.items[0] as OfferStripItem | undefined)
+      : undefined;
 
     if (!rawItem || typeof rawItem !== 'object' || !('title' in rawItem)) {
       return null;
@@ -33,18 +35,19 @@ export const OfferStrip: React.FC<OfferStripProps> = React.memo(
           testID="section-offer-strip"
           onPress={() => onOfferPress(rawItem)}
           accessibilityRole="button"
-          accessibilityLabel={`${rawItem.title}. ${rawItem.subtitle}`}
-          style={[
+          accessibilityLabel={`${rawItem.title}. ${rawItem.subtitle ?? ''}`}
+          style={({ pressed }) => [
             styles.stripContainer,
             {
               paddingHorizontal: theme.spacing.md,
+              opacity: pressed ? 0.92 : 1,
             },
           ]}>
           <View
             style={[
               styles.iconBadge,
               {
-                backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                backgroundColor: 'rgba(255, 255, 255, 0.2)',
                 borderRadius: theme.borderRadius.md,
                 marginRight: theme.spacing.sm,
               },
@@ -60,18 +63,20 @@ export const OfferStrip: React.FC<OfferStripProps> = React.memo(
             <AppText variant="subtitle" color="textInverse" weight="700">
               {rawItem.title}
             </AppText>
-            <AppText
-              variant="bodySmall"
-              color="rgba(255, 255, 255, 0.9)"
-              style={{ marginTop: 2 }}>
-              {rawItem.subtitle}
-            </AppText>
+            {rawItem.subtitle ? (
+              <AppText
+                variant="bodySmall"
+                color="rgba(255, 255, 255, 0.9)"
+                style={{ marginTop: 2 }}>
+                {rawItem.subtitle}
+              </AppText>
+            ) : null}
             {rawItem.code ? (
               <View
                 style={[
                   styles.codePill,
                   {
-                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.22)',
                     borderRadius: theme.borderRadius.xs,
                     paddingHorizontal: theme.spacing.xs,
                     paddingVertical: 2,
@@ -85,21 +90,24 @@ export const OfferStrip: React.FC<OfferStripProps> = React.memo(
             ) : null}
           </View>
 
-          <View
-            style={[
-              styles.ctaPill,
-              {
-                backgroundColor: theme.colors.surface,
-                borderRadius: theme.borderRadius.pill,
-                paddingHorizontal: theme.spacing.sm,
-                paddingVertical: theme.spacing.xs,
-                marginLeft: theme.spacing.xs,
-              },
-            ]}>
-            <AppText variant="label" color="primary" weight="700">
-              {rawItem.ctaLabel}
-            </AppText>
-          </View>
+          {rawItem.ctaLabel ? (
+            <View
+              style={[
+                styles.ctaPill,
+                theme.shadows.sm,
+                {
+                  backgroundColor: theme.colors.surface,
+                  borderRadius: theme.borderRadius.pill,
+                  paddingHorizontal: theme.spacing.sm,
+                  paddingVertical: theme.spacing.xs,
+                  marginLeft: theme.spacing.xs,
+                },
+              ]}>
+              <AppText variant="label" color="primary" weight="700">
+                {rawItem.ctaLabel}
+              </AppText>
+            </View>
+          ) : null}
         </Pressable>
       </SectionContainer>
     );

@@ -2,6 +2,7 @@ import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
 import { NORMAL_LAYOUT_CONFIG } from '../src/api/mock/config.mock';
 import {
+  SECTION_REGISTRY,
   SectionRenderer,
   SectionRendererCallbacks,
 } from '../src/components/home/SectionRenderer';
@@ -30,7 +31,20 @@ function renderSection(section: BaseSectionConfig) {
   return renderer;
 }
 
-describe('SectionRenderer — Config-Driven Dynamic Section Rendering', () => {
+describe('SectionRenderer & SECTION_REGISTRY — Dynamic Section Rendering', () => {
+  test('registers all 6 required section types in SECTION_REGISTRY', () => {
+    expect(Object.keys(SECTION_REGISTRY).sort()).toEqual(
+      [
+        'hero_banner',
+        'category_chips',
+        'quick_actions',
+        'service_grid',
+        'doctor_carousel',
+        'offer_strip',
+      ].sort(),
+    );
+  });
+
   test.each([
     ['hero_banner', 'section-hero-banner'],
     ['category_chips', 'section-category-chips'],
@@ -51,6 +65,16 @@ describe('SectionRenderer — Config-Driven Dynamic Section Rendering', () => {
       expect(foundNode).toBeDefined();
     },
   );
+
+  test('returns null when section.visible is explicitly false', () => {
+    const hiddenSection: BaseSectionConfig = {
+      ...NORMAL_LAYOUT_CONFIG.sections[0],
+      visible: false,
+    };
+
+    const tree = renderSection(hiddenSection);
+    expect(tree.toJSON()).toBeNull();
+  });
 
   test('returns null and does not crash for unknown section types', () => {
     const unknownSection: BaseSectionConfig = {

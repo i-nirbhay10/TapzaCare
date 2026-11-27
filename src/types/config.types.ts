@@ -18,6 +18,22 @@ export interface FestivalThemeConfig {
   name: string;
   greeting: string;
   bannerImageUrl: string;
+  decorativeMotif?: 'eid_crescent' | 'diwali_lamp';
+}
+
+export interface RemoteTypographyConfig {
+  fontFamilyHeading?: string;
+  fontFamilyBody?: string;
+  scaleMultiplier?: number;
+}
+
+export interface RemoteHeaderConfig {
+  brandTitle?: string;
+  locationLabel?: string;
+  searchPlaceholder?: string;
+  greetingOverride?: string;
+  patientName?: string;
+  announcementText?: string;
 }
 
 export interface RemoteThemeConfig {
@@ -28,19 +44,22 @@ export interface RemoteThemeConfig {
   textPrimary: string;
   textSecondary: string;
   accent: string;
+  typography?: RemoteTypographyConfig;
   festival?: FestivalThemeConfig;
 }
 
 export interface HeroBannerItem {
   id: string;
   patientName: string;
+  headline?: string;
   subtitle: string;
   ctaLabel: string;
   ctaTarget: 'doctors' | 'prescriptions' | 'services';
   locationLabel: string;
   badgeText?: string;
   highlightMetric?: string;
-  artworkType?: 'medical_shield' | 'diwali_lamp' | 'family_care';
+  imageUrl?: string;
+  artworkType?: 'medical_shield' | 'eid_crescent' | 'diwali_lamp' | 'family_care';
 }
 
 export interface CategoryChipItem {
@@ -49,6 +68,7 @@ export interface CategoryChipItem {
   icon: string;
   specialtyFilter?: string;
   badge?: string;
+  isActiveDefault?: boolean;
 }
 
 export type QuickActionTarget =
@@ -64,6 +84,7 @@ export interface QuickActionItem {
   icon: string;
   target: QuickActionTarget;
   accentColor?: string;
+  badgeText?: string;
 }
 
 export interface ServiceGridItem {
@@ -72,6 +93,7 @@ export interface ServiceGridItem {
   priceInr: number;
   originalPriceInr?: number;
   icon: string;
+  imageUrl?: string;
   promoBadge?: string;
   durationLabel?: string;
   specialtyFilter?: string;
@@ -94,11 +116,11 @@ export interface DoctorCarouselItem {
 export interface OfferStripItem {
   id: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   code?: string;
-  icon: string;
-  ctaLabel: string;
-  ctaTarget: 'doctors' | 'prescriptions';
+  icon?: string;
+  ctaLabel?: string;
+  ctaTarget?: 'doctors' | 'prescriptions';
 }
 
 export type SupportedSectionType =
@@ -112,9 +134,11 @@ export type SupportedSectionType =
 export interface BaseSectionConfig {
   id: string;
   type: string;
+  visible?: boolean;
   background: SectionBackground;
   title?: string;
   subtitle?: string;
+  columns?: 2 | 3;
   items: unknown[];
 }
 
@@ -135,6 +159,7 @@ export interface QuickActionsSection extends BaseSectionConfig {
 
 export interface ServiceGridSection extends BaseSectionConfig {
   type: 'service_grid';
+  columns?: 2 | 3;
   items: ServiceGridItem[];
 }
 
@@ -159,9 +184,10 @@ export type KnownSectionConfig =
 export interface LayoutConfig {
   version: number;
   theme: RemoteThemeConfig;
+  header?: RemoteHeaderConfig;
   tabs: TabConfig[];
   sections: BaseSectionConfig[];
 }
 
-export type ConfigVariant = 'normal' | 'diwali';
+export type ConfigVariant = 'normal' | 'eid';
 export type NetworkSimulationMode = 'normal' | 'slow' | 'failure';

@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
+  Image,
   Pressable,
   StyleSheet,
   useWindowDimensions,
   View,
 } from 'react-native';
+import { resolveImageSource } from '../../assets/images';
 import { getServiceGridColumns } from '../../constants/dimensions';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import {
@@ -22,12 +24,91 @@ export interface ServiceGridProps {
   onSelectService: (item: ServiceGridItem) => void;
 }
 
+const ServiceCardMedia: React.FC<{
+  item: ServiceGridItem;
+  isThreeCol: boolean;
+}> = ({ item, isThreeCol }) => {
+  const theme = useAppTheme();
+  const [imgFailed, setImgFailed] = useState(false);
+  const mediaHeight = isThreeCol ? 72 : 90;
+
+  return (
+    <View
+      style={[
+        styles.mediaContainer,
+        {
+          height: mediaHeight,
+          backgroundColor: theme.colors.surfaceSubtle,
+          borderRadius: theme.borderRadius.md,
+        },
+      ]}>
+      {!imgFailed ? (
+        <Image
+          source={resolveImageSource(item.imageUrl, 'service_consultation')}
+          onError={() => setImgFailed(true)}
+          resizeMode="cover"
+          style={[
+            styles.mediaImage,
+            { borderRadius: theme.borderRadius.md },
+          ]}
+        />
+      ) : null}
+
+      {/* Floating Vector Icon Pill */}
+      <View
+        style={[
+          styles.iconOverlayBadge,
+          theme.shadows.sm,
+          {
+            backgroundColor: theme.colors.surface,
+            borderRadius: theme.borderRadius.sm,
+          },
+        ]}>
+        <Icon
+          name={item.icon || 'stethoscope'}
+          size={isThreeCol ? 16 : 20}
+          color={theme.colors.primary}
+        />
+      </View>
+
+      {/* Promotional Badge Overlay */}
+      {item.promoBadge ? (
+        <View
+          style={[
+            styles.promoBadge,
+            {
+              backgroundColor: theme.colors.accent,
+              borderRadius: theme.borderRadius.xs,
+              paddingHorizontal: 6,
+              paddingVertical: 2,
+            },
+          ]}>
+          <AppText
+            variant="caption"
+            color="textInverse"
+            weight="700"
+            numberOfLines={1}>
+            {item.promoBadge}
+          </AppText>
+        </View>
+      ) : null}
+    </View>
+  );
+};
+
 export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
   ({ section, index = 0, onSelectService }) => {
     const theme = useAppTheme();
     const { width } = useWindowDimensions();
-    const columns = getServiceGridColumns(width);
-    const cardWidthPercent = columns === 3 ? '31.5%' : '48%';
+
+    // Respect explicit 2-column or 3-column layout from remote config, or fall back to responsive screen width
+    const columns: 2 | 3 =
+      section.columns === 2 || section.columns === 3
+        ? section.columns
+        : getServiceGridColumns(width);
+
+    const isThreeCol = columns === 3;
+    const cardWidthPercent = isThreeCol ? '31.6%' : '48.2%';
 
     const validItems = Array.isArray(section.items)
       ? section.items.filter(
@@ -37,7 +118,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                 typeof item === 'object' &&
                 'id' in item &&
                 'name' in item &&
-                'priceInr' in item,
+                typeof (item as ServiceGridItem).priceInr === 'number',
             ),
         )
       : [];
@@ -79,47 +160,19 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                   borderColor: pressed
                     ? theme.colors.primary
                     : theme.colors.border,
-                  padding: theme.spacing.md,
+                  padding: isThreeCol ? theme.spacing.xs : theme.spacing.sm,
                   opacity: pressed ? 0.92 : 1,
                 },
               ]}>
-              <View style={styles.topRow}>
-                <View
-                  style={[
-                    styles.iconWrap,
-                    {
-                      backgroundColor: theme.colors.surfaceSubtle,
-                      borderRadius: theme.borderRadius.md,
-                    },
-                  ]}>
-                  <Icon
-                    name={item.icon}
-                    size={22}
-                    color={theme.colors.primary}
-                  />
-                </View>
-
-                {item.promoBadge ? (
-                  <View
-                    style={[
-                      styles.promoBadge,
-                      {
-                        backgroundColor: theme.colors.accentLight,
-                        borderRadius: theme.borderRadius.xs,
-                        paddingHorizontal: 6,
-                        paddingVertical: 2,
-                      },
-                    ]}>
-                    <AppText variant="caption" color="accent" weight="700">
-                      {item.promoBadge}
-                    </AppText>
-                  </View>
-                ) : null}
-              </View>
+              <ServiceCardMedia item={item} isThreeCol={isThreeCol} />
 
               <AppText
-                variant="subtitle"
-                style={{ marginTop: theme.spacing.sm, minHeight: 42 }}
+                variant={isThreeCol ? 'bodySmall' : 'subtitle'}
+                weight="700"
+                style={{
+                  marginTop: theme.spacing.xs,
+                  minHeight: isThreeCol ? 38 : 42,
+                }}
                 numberOfLines={2}>
                 {item.name}
               </AppText>
@@ -128,6 +181,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                 <AppText
                   variant="caption"
                   color="textSecondary"
+                  numberOfLines={1}
                   style={{ marginTop: 2 }}>
                   {item.durationLabel}
                 </AppText>
@@ -137,13 +191,16 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                 style={[
                   styles.priceRow,
                   {
-                    marginTop: theme.spacing.sm,
+                    marginTop: theme.spacing.xs,
                     paddingTop: theme.spacing.xs,
                     borderTopColor: theme.colors.border,
                   },
                 ]}>
-                <View>
-                  <AppText variant="h3" color="primary">
+                <View style={{ flex: 1 }}>
+                  <AppText
+                    variant={isThreeCol ? 'subtitle' : 'h3'}
+                    color="primary"
+                    weight="700">
                     {formatInr(item.priceInr)}
                   </AppText>
                   {item.originalPriceInr ? (
@@ -160,13 +217,15 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                   style={[
                     styles.arrowCircle,
                     {
+                      width: isThreeCol ? 24 : 28,
+                      height: isThreeCol ? 24 : 28,
                       backgroundColor: theme.colors.primary,
                       borderRadius: theme.borderRadius.pill,
                     },
                   ]}>
                   <Icon
                     name="chevron-right"
-                    size={16}
+                    size={isThreeCol ? 13 : 15}
                     color={theme.colors.textInverse}
                   />
                 </View>
@@ -189,19 +248,31 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'space-between',
   },
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+  mediaContainer: {
+    width: '100%',
+    overflow: 'hidden',
     justifyContent: 'space-between',
+    padding: 6,
   },
-  iconWrap: {
-    width: 40,
-    height: 40,
+  mediaImage: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+  },
+  iconOverlayBadge: {
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'flex-start',
   },
   promoBadge: {
-    maxWidth: '62%',
+    alignSelf: 'flex-end',
+    maxWidth: '90%',
   },
   priceRow: {
     flexDirection: 'row',
@@ -213,8 +284,6 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   arrowCircle: {
-    width: 30,
-    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
   },

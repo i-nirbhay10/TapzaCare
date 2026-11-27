@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-  DIWALI_LAYOUT_CONFIG,
+  EID_LAYOUT_CONFIG,
   NORMAL_LAYOUT_CONFIG,
 } from '../src/api/mock/config.mock';
 import { mockServer } from '../src/api/mock/mockServer';
@@ -17,16 +17,17 @@ describe('Config Validation & Resilient Caching Pipeline', () => {
     await AsyncStorage.clear();
   });
 
-  test('validates both Normal Day and Diwali Festival LayoutConfigs as valid', () => {
+  test('validates both Normal Day and Eid Festival LayoutConfigs as valid', () => {
     const normalResult = validateLayoutConfig(NORMAL_LAYOUT_CONFIG);
     expect(normalResult.isValid).toBe(true);
     expect(normalResult.errors).toHaveLength(0);
     expect(normalResult.config?.version).toBe(104);
 
-    const diwaliResult = validateLayoutConfig(DIWALI_LAYOUT_CONFIG);
-    expect(diwaliResult.isValid).toBe(true);
-    expect(diwaliResult.errors).toHaveLength(0);
-    expect(diwaliResult.config?.theme.festival?.name).toBe('Diwali Festival');
+    const eidResult = validateLayoutConfig(EID_LAYOUT_CONFIG);
+    expect(eidResult.isValid).toBe(true);
+    expect(eidResult.errors).toHaveLength(0);
+    expect(eidResult.config?.theme.festival?.name).toBe('Eid Mubarak');
+    expect(eidResult.config?.theme.primary).toBe('#065F46');
   });
 
   test('rejects configurations missing required properties (version, theme, tabs, sections)', () => {
@@ -94,18 +95,18 @@ describe('Config Validation & Resilient Caching Pipeline', () => {
       BUNDLED_FALLBACK_CONFIG.version,
     );
 
-    // 2. When network succeeds with Diwali config -> caches Diwali config
+    // 2. When network succeeds with Eid config -> caches Eid config
     mockServer.setNetworkMode('normal');
-    mockServer.setConfigVariant('diwali');
+    mockServer.setConfigVariant('eid');
     const remoteResolved = await configService.fetchAndResolveConfig();
     expect(remoteResolved.source).toBe('remote');
-    expect(remoteResolved.config.version).toBe(DIWALI_LAYOUT_CONFIG.version);
+    expect(remoteResolved.config.version).toBe(EID_LAYOUT_CONFIG.version);
 
-    // 3. When network fails subsequently -> loads cached Diwali config from AsyncStorage
+    // 3. When network fails subsequently -> loads cached Eid config from AsyncStorage
     mockServer.setNetworkMode('failure');
     const cachedResolved = await configService.fetchAndResolveConfig();
     expect(cachedResolved.source).toBe('cache');
-    expect(cachedResolved.config.version).toBe(DIWALI_LAYOUT_CONFIG.version);
-    expect(cachedResolved.config.theme.festival?.name).toBe('Diwali Festival');
+    expect(cachedResolved.config.version).toBe(EID_LAYOUT_CONFIG.version);
+    expect(cachedResolved.config.theme.festival?.name).toBe('Eid Mubarak');
   });
 });

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Image, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { resolveImageSource } from '../../assets/images';
 import { useLocalization } from '../../localization';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { HeroBannerItem, HeroBannerSection } from '../../types/config.types';
@@ -20,52 +21,52 @@ export interface HeroBannerProps {
 
 const HeroArtwork: React.FC<{
   artworkType?: HeroBannerItem['artworkType'];
+  imageUrl?: string;
   primaryColor: string;
-  accentColor: string;
-}> = ({ artworkType, primaryColor, accentColor }) => {
-  if (artworkType === 'diwali_lamp') {
-    return (
-      <Svg width={86} height={86} viewBox="0 0 88 88">
-        <Circle cx="44" cy="44" r="40" fill="#FEF3C7" opacity={0.95} />
-        <Circle cx="44" cy="44" r="31" fill="#FDE68A" />
-        {/* Diya Flame */}
-        <Path
-          d="M44 17C44 17 53 28 53 35C53 40 49 44 44 44C39 44 35 40 35 35C35 28 44 17 44 17Z"
-          fill={accentColor}
-        />
-        <Path
-          d="M44 24C44 24 49 31 49 35.5C49 38.5 46.8 41 44 41C41.2 41 39 38.5 39 35.5C39 31 44 24 44 24Z"
-          fill="#F59E0B"
-        />
-        {/* Diya Bowl */}
-        <Path
-          d="M22 47H66C64 60 55 68 44 68C33 68 24 60 22 47Z"
-          fill={primaryColor}
-        />
-        <Path
-          d="M26 51H62"
-          stroke="#FDE68A"
-          strokeWidth={2.5}
-          strokeLinecap="round"
-        />
-      </Svg>
-    );
-  }
+  secondaryColor: string;
+}> = ({ artworkType, imageUrl, primaryColor, secondaryColor }) => {
+  const isEid = artworkType === 'eid_crescent' || artworkType === 'diwali_lamp';
 
   return (
-    <Svg width={86} height={86} viewBox="0 0 88 88">
-      <Circle cx="44" cy="44" r="40" fill="#FFFFFF" opacity={0.85} />
-      <Path
-        d="M44 16L66 26V44C66 58.5 56.5 70 44 74C31.5 70 22 58.5 22 44V26L44 16Z"
-        fill={primaryColor}
+    <View style={styles.artworkCard}>
+      <Image
+        source={resolveImageSource(
+          imageUrl,
+          isEid ? 'hero_eid' : 'hero_normal',
+        )}
+        resizeMode="cover"
+        style={styles.artworkBannerImg}
       />
-      <Path
-        d="M44 33V55M33 44H55"
-        stroke="#FFFFFF"
-        strokeWidth={5.5}
-        strokeLinecap="round"
-      />
-    </Svg>
+      {isEid ? (
+        <Svg width={86} height={86} viewBox="0 0 96 96">
+          <Circle cx="48" cy="48" r="40" fill="#064E3B" opacity={0.22} />
+          <Circle cx="48" cy="48" r="33" fill={primaryColor} />
+          <Path
+            d="M56 26A20 20 0 1 0 56 70A16 16 0 1 1 56 26Z"
+            fill="#F59E0B"
+          />
+          <Path
+            d="M64 38L66.2 43.2L71.5 45.5L66.2 47.8L64 53L61.8 47.8L56.5 45.5L61.8 43.2L64 38Z"
+            fill="#FDE68A"
+          />
+        </Svg>
+      ) : (
+        <Svg width={86} height={86} viewBox="0 0 96 96">
+          <Circle cx="48" cy="48" r="40" fill="#FFFFFF" opacity={0.85} />
+          <Circle cx="48" cy="48" r="34" fill={secondaryColor} opacity={0.14} />
+          <Path
+            d="M48 18L71 28.5V47.5C71 63 60.8 75 48 79.5C35.2 75 25 63 25 47.5V28.5L48 18Z"
+            fill={primaryColor}
+          />
+          <Path
+            d="M48 35V59M36 47H60"
+            stroke="#FFFFFF"
+            strokeWidth={6}
+            strokeLinecap="round"
+          />
+        </Svg>
+      )}
+    </View>
   );
 };
 
@@ -73,7 +74,9 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
   ({ section, index = 0, scrollY, onBookDoctorPress, onSearchPress }) => {
     const theme = useAppTheme();
     const { t } = useLocalization();
-    const rawItem = section.items[0] as HeroBannerItem | undefined;
+    const rawItem = Array.isArray(section.items)
+      ? (section.items[0] as HeroBannerItem | undefined)
+      : undefined;
 
     if (!rawItem || typeof rawItem !== 'object') {
       return null;
@@ -89,11 +92,23 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
 
     const parallaxTranslateY = scrollY
       ? scrollY.interpolate({
-          inputRange: [-60, 0, 180],
-          outputRange: [-10, 0, 18],
+          inputRange: [-60, 0, 220],
+          outputRange: [-12, 0, 24],
           extrapolate: 'clamp',
         })
       : 0;
+
+    const parallaxScale = scrollY
+      ? scrollY.interpolate({
+          inputRange: [-80, 0, 220],
+          outputRange: [1.08, 1, 0.94],
+          extrapolate: 'clamp',
+        })
+      : 1;
+
+    const patientName = rawItem.patientName || 'Guest Patient';
+    const headlineText =
+      rawItem.headline || `${greetingText}, ${patientName}`;
 
     return (
       <SectionContainer
@@ -103,33 +118,46 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
         <View
           testID="section-hero-banner"
           style={{ paddingHorizontal: theme.spacing.md }}>
-          {/* Optional Festival Greeting Ribbon */}
+          {/* Festival Greeting Ribbon with Bundled Banner Image */}
           {theme.festivalInfo ? (
             <View
               testID="festival-greeting-banner"
               style={[
                 styles.festivalBanner,
+                theme.shadows.sm,
                 {
                   backgroundColor: theme.colors.primaryDark,
-                  borderRadius: theme.borderRadius.md,
+                  borderColor: theme.colors.borderStrong,
+                  borderRadius: theme.borderRadius.lg,
                   paddingHorizontal: theme.spacing.md,
                   paddingVertical: theme.spacing.sm,
                   marginBottom: theme.spacing.md,
                 },
               ]}>
+              <Image
+                source={resolveImageSource(
+                  theme.festivalInfo.bannerImageUrl,
+                  'hero_eid',
+                )}
+                resizeMode="cover"
+                style={styles.festivalBgImage}
+              />
               <Icon
                 name="sparkles"
-                size={18}
+                size={20}
                 color={theme.colors.accentLight}
               />
-              <View style={{ flex: 1, marginLeft: theme.spacing.xs }}>
+              <View style={{ flex: 1, marginLeft: theme.spacing.sm }}>
                 <AppText
                   variant="label"
                   color={theme.colors.accentLight}
                   weight="700">
-                  {theme.festivalInfo.name}
+                  {theme.festivalInfo.name.toUpperCase()}
                 </AppText>
-                <AppText variant="bodySmall" color="textInverse">
+                <AppText
+                  variant="bodySmall"
+                  color="textInverse"
+                  style={{ marginTop: 1 }}>
                   {theme.festivalInfo.greeting}
                 </AppText>
               </View>
@@ -144,6 +172,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
                     styles.badgePill,
                     {
                       backgroundColor: theme.colors.surface,
+                      borderColor: theme.colors.border,
                       borderRadius: theme.borderRadius.pill,
                       paddingHorizontal: theme.spacing.sm,
                       paddingVertical: 4,
@@ -165,8 +194,16 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
                 </View>
               ) : null}
 
+              <AppText
+                variant="label"
+                color="primary"
+                weight="700"
+                style={{ marginBottom: 2 }}>
+                {greetingText}, {patientName}
+              </AppText>
+
               <AppText variant="display" color="textPrimary">
-                {greetingText}, {rawItem.patientName}
+                {headlineText}
               </AppText>
 
               <AppText
@@ -180,17 +217,23 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
             <Animated.View
               style={[
                 styles.artworkWrap,
-                { transform: [{ translateY: parallaxTranslateY }] },
+                {
+                  transform: [
+                    { translateY: parallaxTranslateY },
+                    { scale: parallaxScale },
+                  ],
+                },
               ]}>
               <HeroArtwork
                 artworkType={rawItem.artworkType}
+                imageUrl={rawItem.imageUrl}
                 primaryColor={theme.colors.primary}
-                accentColor={theme.colors.accent}
+                secondaryColor={theme.colors.secondary}
               />
             </Animated.View>
           </View>
 
-          {/* Search / Quick Discovery Bar */}
+          {/* Zepto-Inspired Quick Search Bar */}
           <Pressable
             onPress={onSearchPress}
             accessibilityRole="search"
@@ -215,9 +258,23 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
               numberOfLines={1}>
               {t.home.searchPlaceholder}
             </AppText>
+            <View
+              style={[
+                styles.searchActionChip,
+                {
+                  backgroundColor: theme.colors.surfaceSubtle,
+                  borderRadius: theme.borderRadius.pill,
+                  paddingHorizontal: theme.spacing.xs,
+                  paddingVertical: 3,
+                },
+              ]}>
+              <AppText variant="caption" color="primary" weight="700">
+                24×7
+              </AppText>
+            </View>
           </Pressable>
 
-          {/* Main CTA + Location Row */}
+          {/* Main CTA + Trust Metric Row */}
           <View
             style={[
               styles.ctaRow,
@@ -234,24 +291,26 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
 
             {rawItem.highlightMetric ? (
               <View style={styles.metricBlock}>
-                <AppText variant="caption" color="textSecondary" weight="600">
+                <AppText variant="caption" color="textPrimary" weight="700">
                   {rawItem.highlightMetric}
                 </AppText>
-                <View style={styles.locationRow}>
-                  <Icon
-                    name="location"
-                    size={13}
-                    color={theme.colors.primary}
-                  />
-                  <AppText
-                    variant="caption"
-                    color="primary"
-                    weight="600"
-                    numberOfLines={1}
-                    style={{ marginLeft: 3, flex: 1 }}>
-                    {rawItem.locationLabel}
-                  </AppText>
-                </View>
+                {rawItem.locationLabel ? (
+                  <View style={styles.locationRow}>
+                    <Icon
+                      name="location"
+                      size={13}
+                      color={theme.colors.primary}
+                    />
+                    <AppText
+                      variant="caption"
+                      color="primary"
+                      weight="600"
+                      numberOfLines={1}
+                      style={{ marginLeft: 3, flex: 1 }}>
+                      {rawItem.locationLabel}
+                    </AppText>
+                  </View>
+                ) : null}
               </View>
             ) : null}
           </View>
@@ -265,6 +324,16 @@ const styles = StyleSheet.create({
   festivalBanner: {
     flexDirection: 'row',
     alignItems: 'center',
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  festivalBgImage: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    opacity: 0.28,
   },
   topRow: {
     flexDirection: 'row',
@@ -279,15 +348,36 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    borderWidth: 1,
   },
   artworkWrap: {
     alignItems: 'center',
     justifyContent: 'center',
   },
+  artworkCard: {
+    width: 98,
+    height: 98,
+    borderRadius: 22,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  artworkBannerImg: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+  },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
+  },
+  searchActionChip: {
+    marginLeft: 6,
   },
   ctaRow: {
     flexDirection: 'row',

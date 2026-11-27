@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { resolveImageSource } from '../../assets/images';
 import { useLocalization } from '../../localization';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { Doctor } from '../../types/doctor.types';
@@ -44,7 +45,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = React.memo(
           },
         ]}>
         <View style={styles.topRow}>
-          {imgError || !doctor.avatarUrl ? (
+          {imgError ? (
             <View
               style={[
                 styles.avatarFallback,
@@ -59,7 +60,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = React.memo(
             </View>
           ) : (
             <Image
-              source={{ uri: doctor.avatarUrl }}
+              source={resolveImageSource(doctor.avatarUrl, 'doctor_ananya')}
               onError={() => setImgError(true)}
               style={[
                 styles.avatar,

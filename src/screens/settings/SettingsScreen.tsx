@@ -103,10 +103,10 @@ export const SettingsScreen: React.FC<Props> = ({ navigation }) => {
                   swatch: '#0F766E',
                 },
                 {
-                  id: 'diwali' as ConfigVariant,
+                  id: 'eid' as ConfigVariant,
                   title: t.settings.diwaliFestival,
                   desc: t.settings.diwaliFestivalDesc,
-                  swatch: '#B45309',
+                  swatch: '#065F46',
                 },
               ] as const
             ).map(option => {

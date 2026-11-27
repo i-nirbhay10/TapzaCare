@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
-  ImageBackground,
+  Image,
   StyleSheet,
   View,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import { resolveImageSource } from '../../assets/images';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { SectionBackground } from '../../types/config.types';
 import { parseCssLinearGradient } from '../../utils/configValidator';
@@ -36,9 +37,9 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
     const theme = useAppTheme();
     const [imageError, setImageError] = useState(false);
 
-    // Lightweight one-time entrance animation per section mount
+    // Lightweight one-time viewport entrance animation (fade-in + slide-up)
     const fadeAnim = useRef(new Animated.Value(0)).current;
-    const translateYAnim = useRef(new Animated.Value(14)).current;
+    const translateYAnim = useRef(new Animated.Value(16)).current;
     const hasAnimatedRef = useRef(false);
 
     useEffect(() => {
@@ -46,18 +47,18 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
         return;
       }
       hasAnimatedRef.current = true;
-      const delay = Math.min(index * 55, 220);
+      const delay = Math.min(index * 50, 220);
 
       Animated.parallel([
         Animated.timing(fadeAnim, {
           toValue: 1,
-          duration: 280,
+          duration: 300,
           delay,
           useNativeDriver: true,
         }),
         Animated.timing(translateYAnim, {
           toValue: 0,
-          duration: 280,
+          duration: 300,
           delay,
           useNativeDriver: true,
         }),
@@ -78,22 +79,37 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
             styles.headerRow,
             {
               paddingHorizontal: theme.spacing.md,
-              marginBottom: theme.spacing.sm,
+              marginBottom: theme.spacing.md,
             },
           ]}>
           <View style={styles.headerTextCol}>
-            <AppText
-              variant="h2"
-              color={useLightHeader ? 'textInverse' : 'textPrimary'}>
-              {title}
-            </AppText>
+            <View style={styles.titleAccentRow}>
+              <View
+                style={[
+                  styles.titleAccentBar,
+                  {
+                    backgroundColor: useLightHeader
+                      ? theme.colors.accentLight
+                      : theme.colors.primary,
+                    borderRadius: theme.borderRadius.pill,
+                    marginRight: theme.spacing.xs,
+                  },
+                ]}
+              />
+              <AppText
+                variant="h2"
+                color={useLightHeader ? 'textInverse' : 'textPrimary'}
+                style={{ flex: 1 }}>
+                {title}
+              </AppText>
+            </View>
             {subtitle ? (
               <AppText
                 variant="bodySmall"
                 color={
                   useLightHeader ? 'rgba(255,255,255,0.88)' : 'textSecondary'
                 }
-                style={{ marginTop: 2 }}>
+                style={{ marginTop: 3, marginLeft: theme.spacing.sm }}>
                 {subtitle}
               </AppText>
             ) : null}
@@ -128,7 +144,9 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
             end={parsed.end}
             style={[
               styles.band,
-              { borderBottomColor: theme.colors.border },
+              {
+                borderBottomColor: theme.colors.border,
+              },
             ]}>
             {renderInnerContent()}
           </LinearGradient>
@@ -137,11 +155,8 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
 
       if (background.kind === 'image' && !imageError) {
         return (
-          <ImageBackground
+          <View
             testID={`section-bg-image-${sectionId}`}
-            source={{ uri: background.value }}
-            onError={() => setImageError(true)}
-            resizeMode="cover"
             style={[
               styles.band,
               {
@@ -149,8 +164,17 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
                 borderBottomColor: theme.colors.border,
               },
             ]}>
+            <Image
+              source={resolveImageSource(
+                background.value,
+                theme.isFestival ? 'section_bg_eid' : 'section_bg_clinic',
+              )}
+              onError={() => setImageError(true)}
+              resizeMode="cover"
+              style={styles.backgroundImage}
+            />
             <View style={styles.imageOverlay}>{renderInnerContent()}</View>
-          </ImageBackground>
+          </View>
         );
       }
 
@@ -161,9 +185,9 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
             styles.band,
             {
               backgroundColor:
-                background.kind === 'color'
+                background.kind === 'color' && background.value
                   ? background.value
-                  : theme.colors.surfaceSubtle,
+                  : theme.colors.surface,
               borderBottomColor: theme.colors.border,
             },
           ]}>
@@ -178,6 +202,7 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
         style={{
           opacity: fadeAnim,
           transform: [{ translateY: translateYAnim }],
+          marginBottom: theme.spacing.xs,
         }}>
         {renderBackgroundBand()}
       </Animated.View>
@@ -191,16 +216,33 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     overflow: 'hidden',
   },
+  backgroundImage: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+  },
   imageOverlay: {
-    backgroundColor: 'rgba(15, 23, 42, 0.72)',
+    backgroundColor: 'rgba(15, 23, 42, 0.74)',
   },
   headerRow: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
+    alignItems: 'center',
     justifyContent: 'space-between',
   },
   headerTextCol: {
     flex: 1,
     paddingRight: 8,
+  },
+  titleAccentRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  titleAccentBar: {
+    width: 4,
+    height: 18,
   },
 });

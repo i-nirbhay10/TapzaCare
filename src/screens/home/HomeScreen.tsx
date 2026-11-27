@@ -1,17 +1,18 @@
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
-import React, { useCallback, useRef } from 'react';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import React, { useCallback, useMemo, useRef } from 'react';
 import {
   Animated,
   RefreshControl,
   StyleSheet,
   View,
 } from 'react-native';
-import { HomeHeader } from '../../components/home/HomeHeader';
-import { SectionRenderer } from '../../components/home/SectionRenderer';
 import { OfflineBanner } from '../../components/common/OfflineBanner';
 import { HomeSkeleton } from '../../components/common/Skeleton';
+import { HomeHeader } from '../../components/home/HomeHeader';
+import { SectionRenderer } from '../../components/home/SectionRenderer';
 import { useHomeConfig } from '../../hooks/useHomeConfig';
+import { useAppControl } from '../../store/AppControlContext';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import {
   BaseSectionConfig,
@@ -27,10 +28,25 @@ type HomeNavProp = NativeStackNavigationProp<RootStackParamList>;
 export const HomeScreen: React.FC = () => {
   const theme = useAppTheme();
   const navigation = useNavigation<HomeNavProp>();
-  const { config, source, isLoading, isFetching, refetchConfig } =
-    useHomeConfig();
+  const { configVariant } = useAppControl();
+  const {
+    config,
+    source,
+    isLoading,
+    isFetching,
+    refetchConfig,
+    switchConfigVariant,
+  } = useHomeConfig();
 
   const scrollY = useRef(new Animated.Value(0)).current;
+
+  const visibleSections = useMemo(
+    () =>
+      Array.isArray(config.sections)
+        ? config.sections.filter(sec => sec.visible !== false)
+        : [],
+    [config.sections],
+  );
 
   const handleBookDoctorPress = useCallback(() => {
     navigation.navigate('DoctorList');
@@ -42,7 +58,10 @@ export const HomeScreen: React.FC = () => {
 
   const handleSelectCategory = useCallback(
     (category: CategoryChipItem) => {
-      if (category.id.includes('pharmacy') || category.id.includes('reminders')) {
+      if (
+        category.id.includes('pharmacy') ||
+        category.id.includes('reminders')
+      ) {
         navigation.navigate('Prescriptions');
         return;
       }
@@ -150,6 +169,9 @@ export const HomeScreen: React.FC = () => {
       ]}>
       <HomeHeader
         scrollY={scrollY}
+        headerConfig={config.header}
+        configVariant={configVariant}
+        onSwitchVariant={switchConfigVariant}
         onNotificationPress={handleNotificationPress}
         onSettingsPress={handleSettingsPress}
       />
@@ -164,7 +186,7 @@ export const HomeScreen: React.FC = () => {
       ) : (
         <Animated.FlatList
           testID="home-sections-list"
-          data={config.sections}
+          data={visibleSections}
           keyExtractor={keyExtractor}
           renderItem={renderSectionItem}
           showsVerticalScrollIndicator={false}

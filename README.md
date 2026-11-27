@@ -10,21 +10,22 @@ Inspired by modern quick-commerce discovery layouts (Zepto/Blinkit) while mainta
 
 - **Application Name:** Tapza Care (`com.tapzacare`)
 - **Target Audience:** Indian patients and families, senior citizens (48pt+ touch targets, high-contrast typography, Android OS font scaling support), and multilingual users (**English**, **हिन्दी / Hindi**, **తెలుగు / Telugu**).
-- **Core Architectural Highlight:** The entire Home experience and Bottom Tab navigation are driven dynamically by `GET /config` (`LayoutConfig`), supporting live runtime switching between **Normal Day** (`v104`) and **Diwali Festival** (`v208`) without any code modifications.
+- **Core Architectural Highlight:** The entire Home experience, Header, and Bottom Tab navigation are driven dynamically by `GET /config` (`LayoutConfig`), supporting live runtime switching between **Normal Day** (`v104` in [normalConfig.ts](file:///d:/TapzaCare/src/api/mock/configs/normalConfig.ts)) and **Festival Day – Eid** (`v302` in [eidConfig.ts](file:///d:/TapzaCare/src/api/mock/configs/eidConfig.ts)) without any code modifications.
 
 ---
 
 ## 2. Features
 
 1. **Config-Driven Home Screen (`GET /config`):**
-   - Dynamic `SectionRenderer` supporting 6 distinct section types (`hero_banner`, `category_chips`, `quick_actions`, `service_grid`, `doctor_carousel`, `offer_strip`).
+   - Dynamic `SECTION_REGISTRY` and `SectionRenderer` supporting 6 distinct section types (`hero_banner`, `category_chips`, `quick_actions`, `service_grid`, `doctor_carousel`, `offer_strip`).
+   - Supports optional section visibility (`visible?: boolean`), dynamic 2-column and 3-column `service_grid` layouts, active/inactive `category_chips` states, and service card imagery.
    - Safe forward-compatibility: unknown remote section types return `null` without crashing.
-   - Independent section backgrounds (`color`, CSS `linear-gradient(...)` parsed into native `LinearGradient`, and `ImageBackground` with readable overlay & error fallback) creating distinct horizontal visual bands.
-   - Collapsing sticky `HomeHeader` with time-of-day greeting, patient name, Hyderabad clinic location, and notification badge.
+   - Independent section backgrounds (`color`, CSS `linear-gradient(...)` parsed into native `LinearGradient`, and `image` background bands with readable overlay & error fallback) creating distinct horizontal visual bands.
+   - Collapsing sticky `HomeHeader` driven by `config.header` with a 1-tap **Normal ↔ Eid Mode** live switcher pill, time-of-day greeting, patient name, Hyderabad clinic location, and notification badge.
    - Subtle native-driver parallax on hero artwork and one-time viewport entrance animations.
-2. **Normal Day & Diwali Festival Remote Configurations:**
-   - **Normal Day (`v104`):** Trustworthy healthcare green palette (`#0F766E`), medical shield artwork, standard section hierarchy, regular services.
-   - **Diwali Festival (`v208`):** Warm festive gold/amber/coral theme (`#B45309`), Shubh Deepavali greeting ribbon & Diya lamp SVG artwork, reordered sections (`offer_strip` and `doctor_carousel` promoted), Diwali Family Wellness packages, and festive tab labels/icons.
+2. **Normal Day & Festival Day – Eid Remote Configurations:**
+   - **Normal Day (`v104` — [normalConfig.ts](file:///d:/TapzaCare/src/api/mock/configs/normalConfig.ts)):** Clean healthcare green/blue palette (`#0F766E` / `#0284C7`), medical shield artwork, 2-column service grid with clinical imagery, and standard section ordering.
+   - **Festival Day – Eid (`v302` — [eidConfig.ts](file:///d:/TapzaCare/src/api/mock/configs/eidConfig.ts)):** Deep emerald (`#065F46`), metallic gold (`#D97706`), and warm cream (`#FFFDF7`) palette, Eid Mubarak greeting ribbon & golden Crescent Moon SVG artwork, reordered sections (`offer_strip` and `doctor_carousel` promoted), 3-column Eid Family Wellness packages, and festive tab labels/icons.
 3. **3-Tier Config Caching & Offline Resilience:**
    - **Remote API → `AsyncStorage` Cache → Bundled Fallback Config**. A failed config fetch never leaves the home screen blank and automatically surfaces an `OfflineBanner` with retry capability.
 4. **End-to-End Doctor Discovery & Gesture-Driven Slot Booking:**

@@ -32,35 +32,35 @@ export interface ThemeColors {
 }
 
 export const DEFAULT_REMOTE_THEME: RemoteThemeConfig = {
-  primary: '#0F766E', // Trustworthy Healthcare Green / Deep Teal
-  secondary: '#14B8A6', // Soft Teal
-  background: '#F7FAF8', // Warm Off-White
+  primary: '#0F766E', // Professional Healthcare Teal-Green
+  secondary: '#0284C7', // Clinical Blue Accent
+  background: '#F4F7F6', // Light Healthcare Background
   surface: '#FFFFFF', // Crisp White
-  textPrimary: '#1E293B', // Dark Charcoal
-  textSecondary: '#64748B', // Muted Grey
-  accent: '#EA580C', // Gentle Coral / Warm Orange
+  textPrimary: '#0F172A', // Deep Slate Charcoal
+  textSecondary: '#475569', // Muted Slate
+  accent: '#EA580C', // Warm Coral Orange
 };
 
 export function buildThemeColors(remote: RemoteThemeConfig): ThemeColors {
   const isFestive = Boolean(remote.festival);
   return {
     primary: remote.primary,
-    primaryLight: isFestive ? '#FEF3C7' : '#CCFBF1',
-    primaryDark: isFestive ? '#7C2D12' : '#115E59',
+    primaryLight: isFestive ? '#D1FAE5' : '#CCFBF1',
+    primaryDark: isFestive ? '#064E3B' : '#115E59',
     secondary: remote.secondary,
-    secondaryLight: isFestive ? '#FFEDD5' : '#E0F2FE',
+    secondaryLight: isFestive ? '#FEF3C7' : '#E0F2FE',
     background: remote.background,
     surface: remote.surface,
     surfaceElevated: '#FFFFFF',
-    surfaceSubtle: isFestive ? '#FFF7ED' : '#F0FDF4',
+    surfaceSubtle: isFestive ? '#FEF9EE' : '#F0FDF9',
     textPrimary: remote.textPrimary,
     textSecondary: remote.textSecondary,
     textMuted: '#94A3B8',
     textInverse: '#FFFFFF',
     accent: remote.accent,
     accentLight: isFestive ? '#FDE68A' : '#FFEDD5',
-    border: isFestive ? '#FED7AA' : '#E2E8F0',
-    borderStrong: isFestive ? '#FDBA74' : '#CBD5E1',
+    border: isFestive ? '#FDE68A' : '#E2E8F0',
+    borderStrong: isFestive ? '#F59E0B' : '#CBD5E1',
     success: '#15803D',
     successBackground: '#DCFCE7',
     warning: '#B45309',

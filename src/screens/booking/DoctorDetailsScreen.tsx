@@ -1,6 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useMemo, useState } from 'react';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { resolveImageSource } from '../../assets/images';
 import { DateSelector } from '../../components/booking/DateSelector';
 import { SlotBottomSheet } from '../../components/booking/SlotBottomSheet';
 import { AppButton } from '../../components/common/AppButton';
@@ -173,7 +174,7 @@ export const DoctorDetailsScreen: React.FC<Props> = ({
             },
           ]}>
           <View style={styles.profileRow}>
-            {imgError || !doctor.avatarUrl ? (
+            {imgError ? (
               <View
                 style={[
                   styles.avatarFallback,
@@ -188,7 +189,7 @@ export const DoctorDetailsScreen: React.FC<Props> = ({
               </View>
             ) : (
               <Image
-                source={{ uri: doctor.avatarUrl }}
+                source={resolveImageSource(doctor.avatarUrl, 'doctor_ananya')}
                 onError={() => setImgError(true)}
                 style={[
                   styles.avatar,

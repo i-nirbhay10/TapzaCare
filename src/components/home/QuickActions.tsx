@@ -23,7 +23,13 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
     const validItems = Array.isArray(section.items)
       ? section.items.filter(
           (item): item is QuickActionItem =>
-            Boolean(item && typeof item === 'object' && 'id' in item && 'title' in item),
+            Boolean(
+              item &&
+                typeof item === 'object' &&
+                'id' in item &&
+                'title' in item &&
+                'target' in item,
+            ),
         )
       : [];
 
@@ -44,18 +50,18 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
             styles.grid,
             {
               paddingHorizontal: theme.spacing.md,
-              gap: theme.spacing.sm,
+              rowGap: theme.spacing.sm,
             },
           ]}>
           {validItems.map(item => {
-            const iconColor = item.accentColor ?? theme.colors.primary;
+            const iconColor = item.accentColor || theme.colors.primary;
             return (
               <Pressable
                 key={item.id}
                 testID={`quick-action-${item.target}`}
                 onPress={() => onActionPress(item.target)}
                 accessibilityRole="button"
-                accessibilityLabel={`${item.title}. ${item.subtitle}`}
+                accessibilityLabel={`${item.title}. ${item.subtitle ?? ''}`}
                 style={({ pressed }) => [
                   styles.card,
                   theme.shadows.sm,
@@ -66,7 +72,7 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
                       ? theme.colors.primary
                       : theme.colors.border,
                     padding: theme.spacing.md,
-                    minHeight: 106,
+                    minHeight: 114,
                     opacity: pressed ? 0.92 : 1,
                   },
                 ]}>
@@ -77,30 +83,54 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
                       {
                         backgroundColor: theme.colors.surfaceSubtle,
                         borderRadius: theme.borderRadius.md,
+                        borderColor: theme.colors.border,
                       },
                     ]}>
-                    <Icon name={item.icon} size={22} color={iconColor} />
+                    <Icon
+                      name={item.icon || 'stethoscope'}
+                      size={22}
+                      color={iconColor}
+                    />
                   </View>
-                  <Icon
-                    name="chevron-right"
-                    size={18}
-                    color={theme.colors.textMuted}
-                  />
+
+                  {item.badgeText ? (
+                    <View
+                      style={[
+                        styles.badgePill,
+                        {
+                          backgroundColor: theme.colors.primaryLight,
+                          borderRadius: theme.borderRadius.pill,
+                          paddingHorizontal: theme.spacing.xs,
+                          paddingVertical: 2,
+                        },
+                      ]}>
+                      <AppText variant="caption" color="primary" weight="700">
+                        {item.badgeText}
+                      </AppText>
+                    </View>
+                  ) : (
+                    <Icon
+                      name="chevron-right"
+                      size={18}
+                      color={theme.colors.textMuted}
+                    />
+                  )}
                 </View>
 
-                <AppText
-                  variant="h3"
-                  style={{ marginTop: theme.spacing.sm }}
-                  numberOfLines={1}>
-                  {item.title}
-                </AppText>
-                <AppText
-                  variant="bodySmall"
-                  color="textSecondary"
-                  style={{ marginTop: 2 }}
-                  numberOfLines={1}>
-                  {item.subtitle}
-                </AppText>
+                <View style={{ marginTop: theme.spacing.sm }}>
+                  <AppText variant="h3" numberOfLines={1}>
+                    {item.title}
+                  </AppText>
+                  {item.subtitle ? (
+                    <AppText
+                      variant="bodySmall"
+                      color="textSecondary"
+                      style={{ marginTop: 2 }}
+                      numberOfLines={1}>
+                      {item.subtitle}
+                    </AppText>
+                  ) : null}
+                </View>
               </Pressable>
             );
           })}
@@ -117,7 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   card: {
-    width: '48%',
+    width: '48.2%',
     borderWidth: 1,
     justifyContent: 'space-between',
   },
@@ -127,8 +157,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   iconBox: {
-    width: 42,
-    height: 42,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+  },
+  badgePill: {
     alignItems: 'center',
     justifyContent: 'center',
   },
