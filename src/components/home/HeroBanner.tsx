@@ -38,7 +38,7 @@ const HeroArtwork: React.FC<{
         style={styles.artworkBannerImg}
       />
       {isEid ? (
-        <Svg width={86} height={86} viewBox="0 0 96 96">
+        <Svg width={56} height={56} viewBox="0 0 96 96">
           <Circle cx="48" cy="48" r="40" fill="#064E3B" opacity={0.22} />
           <Circle cx="48" cy="48" r="33" fill={primaryColor} />
           <Path
@@ -51,7 +51,7 @@ const HeroArtwork: React.FC<{
           />
         </Svg>
       ) : (
-        <Svg width={86} height={86} viewBox="0 0 96 96">
+        <Svg width={56} height={56} viewBox="0 0 96 96">
           <Circle cx="48" cy="48" r="40" fill="#FFFFFF" opacity={0.85} />
           <Circle cx="48" cy="48" r="34" fill={secondaryColor} opacity={0.14} />
           <Path
@@ -93,7 +93,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
     const parallaxTranslateY = scrollY
       ? scrollY.interpolate({
           inputRange: [-60, 0, 220],
-          outputRange: [-12, 0, 24],
+          outputRange: [-8, 0, 16],
           extrapolate: 'clamp',
         })
       : 0;
@@ -101,7 +101,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
     const parallaxScale = scrollY
       ? scrollY.interpolate({
           inputRange: [-80, 0, 220],
-          outputRange: [1.08, 1, 0.94],
+          outputRange: [1.05, 1, 0.96],
           extrapolate: 'clamp',
         })
       : 1;
@@ -118,20 +118,19 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
         <View
           testID="section-hero-banner"
           style={{ paddingHorizontal: theme.spacing.md }}>
-          {/* Festival Greeting Ribbon with Bundled Banner Image */}
+          {/* Compact Festival Greeting Ribbon */}
           {theme.festivalInfo ? (
             <View
               testID="festival-greeting-banner"
               style={[
                 styles.festivalBanner,
-                theme.shadows.sm,
                 {
                   backgroundColor: theme.colors.primaryDark,
                   borderColor: theme.colors.borderStrong,
-                  borderRadius: theme.borderRadius.lg,
-                  paddingHorizontal: theme.spacing.md,
-                  paddingVertical: theme.spacing.sm,
-                  marginBottom: theme.spacing.md,
+                  borderRadius: theme.borderRadius.md,
+                  paddingHorizontal: theme.spacing.sm,
+                  paddingVertical: theme.spacing.xs,
+                  marginBottom: theme.spacing.sm,
                 },
               ]}>
               <Image
@@ -144,20 +143,20 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
               />
               <Icon
                 name="sparkles"
-                size={20}
+                size={15}
                 color={theme.colors.accentLight}
               />
-              <View style={{ flex: 1, marginLeft: theme.spacing.sm }}>
+              <View style={{ flex: 1, marginLeft: theme.spacing.xs }}>
                 <AppText
-                  variant="label"
+                  variant="caption"
                   color={theme.colors.accentLight}
-                  weight="700">
+                  weight="600">
                   {theme.festivalInfo.name.toUpperCase()}
                 </AppText>
                 <AppText
-                  variant="bodySmall"
+                  variant="caption"
                   color="textInverse"
-                  style={{ marginTop: 1 }}>
+                  numberOfLines={2}>
                   {theme.festivalInfo.greeting}
                 </AppText>
               </View>
@@ -174,42 +173,35 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
                       backgroundColor: theme.colors.surface,
                       borderColor: theme.colors.border,
                       borderRadius: theme.borderRadius.pill,
-                      paddingHorizontal: theme.spacing.sm,
-                      paddingVertical: 4,
-                      marginBottom: theme.spacing.xs,
+                      paddingHorizontal: theme.spacing.xs,
+                      paddingVertical: 2,
+                      marginBottom: 4,
                     },
                   ]}>
                   <Icon
                     name={theme.isFestival ? 'sparkles' : 'shield'}
-                    size={14}
+                    size={12}
                     color={theme.colors.primary}
                   />
                   <AppText
                     variant="caption"
                     color="primary"
-                    weight="700"
-                    style={{ marginLeft: 4 }}>
+                    weight="600"
+                    style={{ marginLeft: 3 }}>
                     {rawItem.badgeText}
                   </AppText>
                 </View>
               ) : null}
 
-              <AppText
-                variant="label"
-                color="primary"
-                weight="700"
-                style={{ marginBottom: 2 }}>
-                {greetingText}, {patientName}
-              </AppText>
-
-              <AppText variant="display" color="textPrimary">
+              <AppText variant="h1" color="textPrimary">
                 {headlineText}
               </AppText>
 
               <AppText
-                variant="body"
+                variant="bodySmall"
                 color="textSecondary"
-                style={{ marginTop: theme.spacing.xs }}>
+                numberOfLines={2}
+                style={{ marginTop: 3 }}>
                 {rawItem.subtitle}
               </AppText>
             </View>
@@ -233,7 +225,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
             </Animated.View>
           </View>
 
-          {/* Zepto-Inspired Quick Search Bar */}
+          {/* Compact Zepto-Inspired Quick Search Bar */}
           <Pressable
             onPress={onSearchPress}
             accessibilityRole="search"
@@ -245,16 +237,16 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
                 backgroundColor: theme.colors.surface,
                 borderRadius: theme.borderRadius.md,
                 borderColor: theme.colors.border,
-                paddingHorizontal: theme.spacing.md,
-                minHeight: theme.dimensions.minTouchTarget,
-                marginTop: theme.spacing.md,
+                paddingHorizontal: theme.spacing.sm,
+                height: 36,
+                marginTop: theme.spacing.sm,
               },
             ]}>
-            <Icon name="search" size={20} color={theme.colors.primary} />
+            <Icon name="search" size={15} color={theme.colors.primary} />
             <AppText
-              variant="body"
+              variant="bodySmall"
               color="textSecondary"
-              style={{ marginLeft: theme.spacing.sm, flex: 1 }}
+              style={{ marginLeft: theme.spacing.xs, flex: 1 }}
               numberOfLines={1}>
               {t.home.searchPlaceholder}
             </AppText>
@@ -264,11 +256,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
                 {
                   backgroundColor: theme.colors.surfaceSubtle,
                   borderRadius: theme.borderRadius.pill,
-                  paddingHorizontal: theme.spacing.xs,
-                  paddingVertical: 3,
+                  paddingHorizontal: 6,
+                  paddingVertical: 1,
                 },
               ]}>
-              <AppText variant="caption" color="primary" weight="700">
+              <AppText variant="caption" color="primary" weight="600">
                 24×7
               </AppText>
             </View>
@@ -278,12 +270,13 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
           <View
             style={[
               styles.ctaRow,
-              { marginTop: theme.spacing.md, gap: theme.spacing.sm },
+              { marginTop: theme.spacing.sm, gap: theme.spacing.sm },
             ]}>
             <AppButton
               label={rawItem.ctaLabel || t.bookDoctor}
               onPress={onBookDoctorPress}
               variant="primary"
+              size="sm"
               leftIcon="stethoscope"
               rightIcon="chevron-right"
               testID="hero-book-doctor-cta"
@@ -291,20 +284,23 @@ export const HeroBanner: React.FC<HeroBannerProps> = React.memo(
 
             {rawItem.highlightMetric ? (
               <View style={styles.metricBlock}>
-                <AppText variant="caption" color="textPrimary" weight="700">
+                <AppText
+                  variant="caption"
+                  color="textPrimary"
+                  weight="600"
+                  numberOfLines={1}>
                   {rawItem.highlightMetric}
                 </AppText>
                 {rawItem.locationLabel ? (
                   <View style={styles.locationRow}>
                     <Icon
                       name="location"
-                      size={13}
+                      size={11}
                       color={theme.colors.primary}
                     />
                     <AppText
                       variant="caption"
                       color="primary"
-                      weight="600"
                       numberOfLines={1}
                       style={{ marginLeft: 3, flex: 1 }}>
                       {rawItem.locationLabel}
@@ -333,7 +329,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    opacity: 0.28,
+    opacity: 0.25,
   },
   topRow: {
     flexDirection: 'row',
@@ -342,7 +338,7 @@ const styles = StyleSheet.create({
   },
   copyCol: {
     flex: 1,
-    paddingRight: 12,
+    paddingRight: 10,
   },
   badgePill: {
     flexDirection: 'row',
@@ -355,9 +351,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   artworkCard: {
-    width: 98,
-    height: 98,
-    borderRadius: 22,
+    width: 68,
+    height: 68,
+    borderRadius: 14,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
@@ -386,11 +382,11 @@ const styles = StyleSheet.create({
   },
   metricBlock: {
     flex: 1,
-    minWidth: 160,
+    minWidth: 140,
   },
   locationRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 2,
+    marginTop: 1,
   },
 });

@@ -48,10 +48,10 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
           {
             backgroundColor: theme.colors.surface,
             borderRadius: theme.borderRadius.pill,
-            marginBottom: theme.spacing.sm,
+            marginBottom: theme.spacing.xs,
           },
         ]}>
-        <Icon name={icon} size={26} color={theme.colors.error} />
+        <Icon name={icon} size={20} color={theme.colors.error} />
       </View>
 
       <AppText variant="h3" color="error" align="center">
@@ -59,12 +59,12 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       </AppText>
 
       <AppText
-        variant="body"
+        variant="bodySmall"
         color="textPrimary"
         align="center"
         style={{
-          marginTop: theme.spacing.xs,
-          marginBottom: onRetry ? theme.spacing.md : 0,
+          marginTop: 4,
+          marginBottom: onRetry ? theme.spacing.sm : 0,
         }}>
         {message}
       </AppText>
@@ -74,6 +74,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
           label={retryLabel ?? t.retry}
           onPress={onRetry}
           variant="primary"
+          size="sm"
           leftIcon="refresh"
           testID={`${testID}-retry-button`}
         />
@@ -89,8 +90,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   iconCircle: {
-    width: 52,
-    height: 52,
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },

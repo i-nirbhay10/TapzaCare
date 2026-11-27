@@ -26,7 +26,7 @@ export const AppText: React.FC<AppTextProps> = ({
   style,
   children,
   allowFontScaling = true,
-  maxFontSizeMultiplier = 1.35,
+  maxFontSizeMultiplier = 1.18,
   ...rest
 }) => {
   const theme = useAppTheme();
@@ -36,6 +36,9 @@ export const AppText: React.FC<AppTextProps> = ({
       ? theme.colors[color as keyof ThemeColors]
       : color;
 
+  // Map overly heavy '700' weight calls to refined '600' semi-bold
+  const normalizedWeight = weight === '700' ? '600' : weight;
+
   return (
     <Text
       allowFontScaling={allowFontScaling}
@@ -44,7 +47,7 @@ export const AppText: React.FC<AppTextProps> = ({
         variantStyle,
         { color: resolvedColor },
         align ? { textAlign: align } : null,
-        weight ? { fontWeight: weight } : null,
+        normalizedWeight ? { fontWeight: normalizedWeight } : null,
         style,
       ]}
       {...rest}>

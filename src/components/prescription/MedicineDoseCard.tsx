@@ -120,13 +120,13 @@ export const MedicineDoseCard: React.FC<MedicineDoseCardProps> = React.memo(
             ) : null}
           </View>
 
-          {/* Accessible 48pt+ Dose Completion Toggle Button */}
+          {/* Accessible Compact Dose Completion Toggle Button */}
           <View
             style={[
               styles.togglePill,
               {
-                minHeight: theme.dimensions.minTouchTarget,
-                paddingHorizontal: theme.spacing.md,
+                minHeight: 32,
+                paddingHorizontal: theme.spacing.sm,
                 borderRadius: theme.borderRadius.pill,
                 backgroundColor: isTaken
                   ? theme.colors.success
@@ -138,16 +138,16 @@ export const MedicineDoseCard: React.FC<MedicineDoseCardProps> = React.memo(
             ]}>
             <Icon
               name={isTaken ? 'check' : 'clock'}
-              size={18}
+              size={14}
               color={
                 isTaken ? theme.colors.textInverse : theme.colors.primary
               }
             />
             <AppText
-              variant="label"
+              variant="caption"
               color={isTaken ? 'textInverse' : 'primary'}
-              weight="700"
-              style={{ marginLeft: 6 }}>
+              weight="600"
+              style={{ marginLeft: 4 }}>
               {isTaken ? t.prescriptions.taken : t.prescriptions.markTaken}
             </AppText>
           </View>
@@ -162,11 +162,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   leftCol: {
     flex: 1,
-    paddingRight: 12,
+    paddingRight: 10,
   },
   titleRow: {
     flexDirection: 'row',
@@ -181,6 +181,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
 });

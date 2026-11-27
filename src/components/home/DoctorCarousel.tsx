@@ -20,7 +20,7 @@ export interface DoctorCarouselProps {
   onViewAllPress: () => void;
 }
 
-const CARD_WIDTH = 282;
+const CARD_WIDTH = 228;
 
 const DoctorAvatar: React.FC<{ uri?: string; name: string }> = ({
   uri,
@@ -44,10 +44,10 @@ const DoctorAvatar: React.FC<{ uri?: string; name: string }> = ({
             styles.avatarFallback,
             {
               backgroundColor: theme.colors.primaryLight,
-              borderRadius: theme.borderRadius.md,
+              borderRadius: theme.borderRadius.sm,
             },
           ]}>
-          <AppText variant="h3" color="primary">
+          <AppText variant="subtitle" color="primary" weight="600">
             {initials}
           </AppText>
         </View>
@@ -58,7 +58,7 @@ const DoctorAvatar: React.FC<{ uri?: string; name: string }> = ({
           style={[
             styles.avatarImage,
             {
-              borderRadius: theme.borderRadius.md,
+              borderRadius: theme.borderRadius.sm,
               backgroundColor: theme.colors.surfaceSubtle,
             },
           ]}
@@ -117,17 +117,17 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
               styles.viewAllBtn,
               {
                 backgroundColor: isImageBg
-                  ? 'rgba(255,255,255,0.2)'
+                  ? 'rgba(255,255,255,0.18)'
                   : theme.colors.surfaceSubtle,
                 borderRadius: theme.borderRadius.pill,
                 paddingHorizontal: theme.spacing.sm,
-                paddingVertical: 6,
+                paddingVertical: 3,
               },
             ]}>
             <AppText
-              variant="label"
+              variant="caption"
               color={isImageBg ? 'textInverse' : 'primary'}
-              weight="700">
+              weight="600">
               {t.viewAll}
             </AppText>
           </Pressable>
@@ -138,12 +138,12 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
           horizontal
           showsHorizontalScrollIndicator={false}
           decelerationRate="fast"
-          snapToInterval={CARD_WIDTH + theme.spacing.md}
+          snapToInterval={CARD_WIDTH + theme.spacing.sm}
           snapToAlignment="start"
           keyExtractor={item => item.id || item.doctorId}
           contentContainerStyle={{
             paddingHorizontal: theme.spacing.md,
-            gap: theme.spacing.md,
+            gap: theme.spacing.sm,
           }}
           renderItem={({ item }) => {
             const fee =
@@ -162,14 +162,14 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
                 accessibilityLabel={`${item.name}, ${item.specialty ?? ''}, ${formatInr(fee)}`}
                 style={({ pressed }) => [
                   styles.card,
-                  theme.shadows.md,
+                  theme.shadows.sm,
                   {
                     backgroundColor: theme.colors.surface,
-                    borderRadius: theme.borderRadius.lg,
+                    borderRadius: theme.borderRadius.md,
                     borderColor: pressed
                       ? theme.colors.primary
                       : theme.colors.border,
-                    padding: theme.spacing.md,
+                    padding: theme.spacing.sm,
                   },
                 ]}>
                 <View style={styles.topRow}>
@@ -177,34 +177,34 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
                   <View
                     style={[
                       styles.infoCol,
-                      { marginLeft: theme.spacing.sm },
+                      { marginLeft: theme.spacing.xs },
                     ]}>
                     <View style={styles.ratingRow}>
-                      <Icon name="star" size={14} color="#F59E0B" />
+                      <Icon name="star" size={11} color="#F59E0B" />
                       <AppText
                         variant="caption"
-                        weight="700"
-                        style={{ marginLeft: 3 }}>
+                        weight="600"
+                        style={{ marginLeft: 2 }}>
                         {item.rating ?? 4.9}
                       </AppText>
                       {item.experienceYears ? (
                         <AppText
                           variant="caption"
                           color="textSecondary"
-                          style={{ marginLeft: 6 }}>
-                          • {item.experienceYears} {t.doctors.experience}
+                          style={{ marginLeft: 4 }}>
+                          • {item.experienceYears}y exp
                         </AppText>
                       ) : null}
                     </View>
 
-                    <AppText variant="h3" numberOfLines={1}>
+                    <AppText variant="subtitle" weight="600" numberOfLines={1}>
                       {item.name}
                     </AppText>
 
                     <AppText
-                      variant="bodySmall"
+                      variant="caption"
                       color="primary"
-                      weight="700"
+                      weight="500"
                       numberOfLines={1}>
                       {item.specialty || 'Specialist'}
                     </AppText>
@@ -216,23 +216,24 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
                     styles.metaBox,
                     {
                       backgroundColor: theme.colors.surfaceSubtle,
-                      borderRadius: theme.borderRadius.sm,
-                      padding: theme.spacing.xs,
-                      marginTop: theme.spacing.sm,
+                      borderRadius: theme.borderRadius.xs,
+                      paddingHorizontal: theme.spacing.xs,
+                      paddingVertical: 5,
+                      marginTop: theme.spacing.xs,
                     },
                   ]}>
                   <View style={styles.metaRow}>
                     <Icon
                       name="clock"
-                      size={14}
+                      size={12}
                       color={theme.colors.success}
                     />
                     <AppText
                       variant="caption"
                       color="success"
-                      weight="700"
-                      style={{ marginLeft: 4 }}>
-                      {t.home.nextSlot}:{' '}
+                      weight="600"
+                      numberOfLines={1}
+                      style={{ marginLeft: 4, flex: 1 }}>
                       {item.nextAvailableSlot || 'Today, 10:00 AM'}
                     </AppText>
                   </View>
@@ -240,8 +241,8 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
                     variant="caption"
                     color="textSecondary"
                     numberOfLines={1}
-                    style={{ marginTop: 3 }}>
-                    {t.doctors.languages}: {languagesList}
+                    style={{ marginTop: 2 }}>
+                    {languagesList}
                   </AppText>
                 </View>
 
@@ -249,16 +250,16 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
                   style={[
                     styles.footerRow,
                     {
-                      marginTop: theme.spacing.sm,
+                      marginTop: theme.spacing.xs,
                       paddingTop: theme.spacing.xs,
                       borderTopColor: theme.colors.border,
                     },
                   ]}>
                   <View>
                     <AppText variant="caption" color="textSecondary">
-                      {t.doctors.consultationFee}
+                      Fee
                     </AppText>
-                    <AppText variant="h3" color="textPrimary" weight="700">
+                    <AppText variant="subtitle" color="textPrimary" weight="600">
                       {formatInr(fee)}
                     </AppText>
                   </View>
@@ -282,7 +283,7 @@ export const DoctorCarousel: React.FC<DoctorCarouselProps> = React.memo(
 
 const styles = StyleSheet.create({
   viewAllBtn: {
-    minHeight: 34,
+    minHeight: 26,
     justifyContent: 'center',
   },
   card: {
@@ -297,22 +298,22 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   avatarImage: {
-    width: 62,
-    height: 62,
+    width: 44,
+    height: 44,
   },
   avatarFallback: {
-    width: 62,
-    height: 62,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
   onlineIndicator: {
     position: 'absolute',
-    bottom: -2,
-    right: -2,
-    width: 14,
-    height: 14,
-    borderWidth: 2,
+    bottom: -1,
+    right: -1,
+    width: 10,
+    height: 10,
+    borderWidth: 1.5,
   },
   infoCol: {
     flex: 1,
@@ -320,7 +321,7 @@ const styles = StyleSheet.create({
   ratingRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 2,
+    marginBottom: 1,
   },
   metaBox: {
     width: '100%',

@@ -45,7 +45,7 @@ export interface IconProps {
 
 export const Icon: React.FC<IconProps> = ({
   name,
-  size = 22,
+  size = 17,
   color,
   style,
 }) => {

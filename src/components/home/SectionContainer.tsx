@@ -79,7 +79,7 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
             styles.headerRow,
             {
               paddingHorizontal: theme.spacing.md,
-              marginBottom: theme.spacing.md,
+              marginBottom: theme.spacing.sm,
             },
           ]}>
           <View style={styles.headerTextCol}>
@@ -97,7 +97,7 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
                 ]}
               />
               <AppText
-                variant="h2"
+                variant="h3"
                 color={useLightHeader ? 'textInverse' : 'textPrimary'}
                 style={{ flex: 1 }}>
                 {title}
@@ -105,11 +105,11 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
             </View>
             {subtitle ? (
               <AppText
-                variant="bodySmall"
+                variant="caption"
                 color={
-                  useLightHeader ? 'rgba(255,255,255,0.88)' : 'textSecondary'
+                  useLightHeader ? 'rgba(255,255,255,0.85)' : 'textSecondary'
                 }
-                style={{ marginTop: 3, marginLeft: theme.spacing.sm }}>
+                style={{ marginTop: 2, marginLeft: theme.spacing.sm }}>
                 {subtitle}
               </AppText>
             ) : null}
@@ -122,7 +122,7 @@ export const SectionContainer: React.FC<SectionContainerProps> = React.memo(
     const renderInnerContent = () => (
       <View
         style={{
-          paddingVertical: theme.spacing.lg,
+          paddingVertical: theme.spacing.md,
         }}>
         {renderSectionHeader()}
         {children}
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   titleAccentBar: {
-    width: 4,
-    height: 18,
+    width: 3,
+    height: 14,
   },
 });

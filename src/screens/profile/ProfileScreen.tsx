@@ -294,8 +294,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   avatarCircle: {
-    width: 68,
-    height: 68,
+    width: 48,
+    height: 48,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -326,11 +326,11 @@ const styles = StyleSheet.create({
   settingsCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   settingsIconBox: {
-    width: 48,
-    height: 48,
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
   },

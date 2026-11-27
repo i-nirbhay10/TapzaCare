@@ -55,13 +55,13 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
 
   const extraRowTranslateY = scrollY.interpolate({
     inputRange: [0, DIMENSIONS.headerScrollDistance],
-    outputRange: [0, -10],
+    outputRange: [0, -8],
     extrapolate: 'clamp',
   });
 
   const headerScale = scrollY.interpolate({
     inputRange: [0, DIMENSIONS.headerScrollDistance],
-    outputRange: [1, 0.96],
+    outputRange: [1, 0.97],
     extrapolate: 'clamp',
   });
 
@@ -76,7 +76,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
         {
           paddingTop: Math.max(insets.top, theme.spacing.xs),
           paddingHorizontal: theme.spacing.md,
-          paddingBottom: theme.spacing.sm,
+          paddingBottom: theme.spacing.xs,
           backgroundColor: theme.colors.surface,
           borderBottomColor: theme.colors.border,
         },
@@ -99,22 +99,22 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
               ]}
             />
             <AppText
-              variant="label"
+              variant="caption"
               color="primary"
-              weight="700"
+              weight="600"
               numberOfLines={1}
-              style={{ marginLeft: 6 }}>
+              style={{ marginLeft: 5, letterSpacing: 0.4 }}>
               {brandTitle}
             </AppText>
           </View>
 
-          <AppText variant="h2" numberOfLines={1}>
+          <AppText variant="h3" numberOfLines={1}>
             {greetingText}, {patientName}
           </AppText>
         </Animated.View>
 
         <View style={styles.actionsRow}>
-          {/* Runtime Normal Day <-> Eid Theme Switcher Pill */}
+          {/* Compact Runtime Normal Day <-> Eid Theme Switcher Pill */}
           <Pressable
             testID="header-theme-switcher"
             onPress={() => onSwitchVariant(isEid ? 'normal' : 'eid')}
@@ -124,7 +124,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             style={[
               styles.themeTogglePill,
               {
-                minHeight: 40,
+                height: 30,
                 paddingHorizontal: theme.spacing.sm,
                 borderRadius: theme.borderRadius.pill,
                 backgroundColor: isEid
@@ -136,7 +136,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             ]}>
             <Icon
               name={isEid ? 'sparkles' : 'sun'}
-              size={15}
+              size={13}
               color={
                 isEid ? theme.colors.accentLight : theme.colors.primary
               }
@@ -144,9 +144,9 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             <AppText
               variant="caption"
               color={isEid ? 'textInverse' : 'primary'}
-              weight="700"
+              weight="600"
               style={{ marginLeft: 4 }}>
-              {isEid ? 'Eid Mode' : 'Normal'}
+              {isEid ? 'Eid' : 'Normal'}
             </AppText>
           </Pressable>
 
@@ -158,14 +158,14 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             style={[
               styles.iconButton,
               {
-                minWidth: 44,
-                minHeight: 44,
-                borderRadius: theme.borderRadius.md,
+                width: 32,
+                height: 32,
+                borderRadius: theme.borderRadius.sm,
                 backgroundColor: theme.colors.surfaceSubtle,
-                marginRight: theme.spacing.xxs,
+                marginRight: 4,
               },
             ]}>
-            <Icon name="settings" size={19} color={theme.colors.primary} />
+            <Icon name="settings" size={16} color={theme.colors.primary} />
           </Pressable>
 
           <Pressable
@@ -176,13 +176,13 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             style={[
               styles.iconButton,
               {
-                minWidth: 44,
-                minHeight: 44,
-                borderRadius: theme.borderRadius.md,
+                width: 32,
+                height: 32,
+                borderRadius: theme.borderRadius.sm,
                 backgroundColor: theme.colors.surfaceSubtle,
               },
             ]}>
-            <Icon name="bell" size={19} color={theme.colors.textPrimary} />
+            <Icon name="bell" size={16} color={theme.colors.textPrimary} />
             {activeReminderCount > 0 ? (
               <View
                 style={[
@@ -192,7 +192,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
                     borderRadius: theme.borderRadius.pill,
                   },
                 ]}>
-                <AppText variant="caption" color="textInverse" weight="700">
+                <AppText variant="caption" color="textInverse" weight="600">
                   {activeReminderCount}
                 </AppText>
               </View>
@@ -206,18 +206,18 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
         style={[
           styles.locationSubBar,
           {
-            marginTop: theme.spacing.xs,
+            marginTop: 4,
             opacity: extraRowOpacity,
             transform: [{ translateY: extraRowTranslateY }],
           },
         ]}>
-        <Icon name="location" size={14} color={theme.colors.primary} />
+        <Icon name="location" size={12} color={theme.colors.primary} />
         <AppText
-          variant="bodySmall"
+          variant="caption"
           color="textSecondary"
           numberOfLines={1}
-          style={{ marginLeft: 4, flex: 1 }}>
-          <AppText variant="bodySmall" color="textPrimary" weight="600">
+          style={{ marginLeft: 3, flex: 1 }}>
+          <AppText variant="caption" color="textPrimary" weight="500">
             {locationLabel}
           </AppText>
           {headerConfig?.announcementText
@@ -246,11 +246,11 @@ const styles = StyleSheet.create({
   greetingRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 2,
+    marginBottom: 1,
   },
   brandDot: {
-    width: 8,
-    height: 8,
+    width: 6,
+    height: 6,
   },
   actionsRow: {
     flexDirection: 'row',
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   iconButton: {
     alignItems: 'center',
@@ -268,11 +268,11 @@ const styles = StyleSheet.create({
   },
   badgeDot: {
     position: 'absolute',
-    top: 5,
-    right: 5,
-    minWidth: 17,
-    height: 17,
-    paddingHorizontal: 3,
+    top: 2,
+    right: 2,
+    minWidth: 14,
+    height: 14,
+    paddingHorizontal: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },

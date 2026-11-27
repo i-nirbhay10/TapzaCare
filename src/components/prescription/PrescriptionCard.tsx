@@ -104,12 +104,12 @@ export const PrescriptionCard: React.FC<PrescriptionCardProps> = React.memo(
           </AppText>
         </View>
 
-        <View style={{ marginTop: theme.spacing.md }}>
+        <View style={{ marginTop: theme.spacing.sm }}>
           <AppButton
             label={t.viewPrescription}
             onPress={() => onPress(prescription.id)}
             variant="outline"
-            size="md"
+            size="sm"
             rightIcon="chevron-right"
             fullWidth
             testID={`view-prescription-btn-${prescription.id}`}
@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconBox: {
-    width: 48,
-    height: 48,
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
   },

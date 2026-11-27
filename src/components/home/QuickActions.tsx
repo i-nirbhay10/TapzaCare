@@ -50,7 +50,7 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
             styles.grid,
             {
               paddingHorizontal: theme.spacing.md,
-              rowGap: theme.spacing.sm,
+              rowGap: theme.spacing.xs,
             },
           ]}>
           {validItems.map(item => {
@@ -67,12 +67,12 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
                   theme.shadows.sm,
                   {
                     backgroundColor: theme.colors.surface,
-                    borderRadius: theme.borderRadius.lg,
+                    borderRadius: theme.borderRadius.md,
                     borderColor: pressed
                       ? theme.colors.primary
                       : theme.colors.border,
-                    padding: theme.spacing.md,
-                    minHeight: 114,
+                    padding: theme.spacing.sm,
+                    minHeight: 74,
                     opacity: pressed ? 0.92 : 1,
                   },
                 ]}>
@@ -82,13 +82,13 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
                       styles.iconBox,
                       {
                         backgroundColor: theme.colors.surfaceSubtle,
-                        borderRadius: theme.borderRadius.md,
+                        borderRadius: theme.borderRadius.sm,
                         borderColor: theme.colors.border,
                       },
                     ]}>
                     <Icon
                       name={item.icon || 'stethoscope'}
-                      size={22}
+                      size={16}
                       color={iconColor}
                     />
                   </View>
@@ -100,32 +100,32 @@ export const QuickActions: React.FC<QuickActionsProps> = React.memo(
                         {
                           backgroundColor: theme.colors.primaryLight,
                           borderRadius: theme.borderRadius.pill,
-                          paddingHorizontal: theme.spacing.xs,
-                          paddingVertical: 2,
+                          paddingHorizontal: 6,
+                          paddingVertical: 1,
                         },
                       ]}>
-                      <AppText variant="caption" color="primary" weight="700">
+                      <AppText variant="caption" color="primary" weight="600">
                         {item.badgeText}
                       </AppText>
                     </View>
                   ) : (
                     <Icon
                       name="chevron-right"
-                      size={18}
+                      size={14}
                       color={theme.colors.textMuted}
                     />
                   )}
                 </View>
 
-                <View style={{ marginTop: theme.spacing.sm }}>
-                  <AppText variant="h3" numberOfLines={1}>
+                <View style={{ marginTop: theme.spacing.xs }}>
+                  <AppText variant="subtitle" weight="600" numberOfLines={1}>
                     {item.title}
                   </AppText>
                   {item.subtitle ? (
                     <AppText
-                      variant="bodySmall"
+                      variant="caption"
                       color="textSecondary"
-                      style={{ marginTop: 2 }}
+                      style={{ marginTop: 1 }}
                       numberOfLines={1}>
                       {item.subtitle}
                     </AppText>
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   card: {
-    width: '48.2%',
+    width: '48.6%',
     borderWidth: 1,
     justifyContent: 'space-between',
   },
@@ -157,8 +157,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   iconBox: {
-    width: 44,
-    height: 44,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

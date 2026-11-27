@@ -1,4 +1,4 @@
-import { TextStyle } from 'react-native';
+import { Platform, TextStyle } from 'react-native';
 
 export type TypographyVariant =
   | 'display'
@@ -13,68 +13,94 @@ export type TypographyVariant =
   | 'label'
   | 'button';
 
+export const FONT_FAMILY = {
+  regular: Platform.select({
+    android: 'PlusJakartaSans-Regular',
+    ios: 'PlusJakartaSans-Regular',
+    default: 'Inter',
+  }),
+  medium: Platform.select({
+    android: 'sans-serif-medium',
+    ios: 'System',
+    default: 'Inter-Medium',
+  }),
+  semiBold: Platform.select({
+    android: 'sans-serif-medium',
+    ios: 'System',
+    default: 'Inter-SemiBold',
+  }),
+} as const;
+
 /**
- * Typography tokens designed with comfortable legibility for older Indian adults.
- * No excessively small font sizes (minimum 12pt for badges/captions, 15-16pt for body copy).
+ * Refined, compact, modern healthcare typography scale inspired by Plus Jakarta Sans / Inter.
+ * Uses balanced weights (400 regular, 500 medium, 600 semi-bold) instead of heavy bolding.
  */
 export const TYPOGRAPHY_SCALE: Record<TypographyVariant, TextStyle> = {
   display: {
-    fontSize: 26,
-    lineHeight: 34,
-    fontWeight: '700',
+    fontFamily: FONT_FAMILY.semiBold,
+    fontSize: 19,
+    lineHeight: 25,
+    fontWeight: '600',
     letterSpacing: -0.3,
   },
   h1: {
-    fontSize: 22,
-    lineHeight: 30,
-    fontWeight: '700',
+    fontFamily: FONT_FAMILY.semiBold,
+    fontSize: 17,
+    lineHeight: 23,
+    fontWeight: '600',
     letterSpacing: -0.2,
   },
   h2: {
-    fontSize: 19,
-    lineHeight: 26,
-    fontWeight: '700',
+    fontFamily: FONT_FAMILY.semiBold,
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: '600',
+    letterSpacing: -0.1,
   },
   h3: {
-    fontSize: 17,
-    lineHeight: 24,
+    fontFamily: FONT_FAMILY.medium,
+    fontSize: 13.5,
+    lineHeight: 18,
     fontWeight: '600',
   },
   subtitle: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
-  bodyLarge: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '400',
-  },
-  body: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontWeight: '400',
-  },
-  bodySmall: {
-    fontSize: 13,
-    lineHeight: 19,
-    fontWeight: '400',
-  },
-  caption: {
-    fontSize: 12,
+    fontFamily: FONT_FAMILY.medium,
+    fontSize: 12.5,
     lineHeight: 17,
     fontWeight: '500',
   },
-  label: {
-    fontSize: 13,
+  bodyLarge: {
+    fontSize: 13.5,
+    lineHeight: 19,
+    fontWeight: '400',
+  },
+  body: {
+    fontSize: 12.5,
     lineHeight: 18,
-    fontWeight: '600',
-    letterSpacing: 0.2,
+    fontWeight: '400',
+  },
+  bodySmall: {
+    fontSize: 11.5,
+    lineHeight: 16,
+    fontWeight: '400',
+  },
+  caption: {
+    fontSize: 10.5,
+    lineHeight: 14,
+    fontWeight: '400',
+  },
+  label: {
+    fontFamily: FONT_FAMILY.medium,
+    fontSize: 11,
+    lineHeight: 15,
+    fontWeight: '500',
+    letterSpacing: 0.15,
   },
   button: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '700',
-    letterSpacing: 0.2,
+    fontFamily: FONT_FAMILY.semiBold,
+    fontSize: 12.5,
+    lineHeight: 17,
+    fontWeight: '600',
+    letterSpacing: 0.1,
   },
 };

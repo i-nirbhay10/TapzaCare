@@ -30,7 +30,7 @@ const ServiceCardMedia: React.FC<{
 }> = ({ item, isThreeCol }) => {
   const theme = useAppTheme();
   const [imgFailed, setImgFailed] = useState(false);
-  const mediaHeight = isThreeCol ? 72 : 90;
+  const mediaHeight = isThreeCol ? 52 : 64;
 
   return (
     <View
@@ -39,7 +39,7 @@ const ServiceCardMedia: React.FC<{
         {
           height: mediaHeight,
           backgroundColor: theme.colors.surfaceSubtle,
-          borderRadius: theme.borderRadius.md,
+          borderRadius: theme.borderRadius.sm,
         },
       ]}>
       {!imgFailed ? (
@@ -49,24 +49,23 @@ const ServiceCardMedia: React.FC<{
           resizeMode="cover"
           style={[
             styles.mediaImage,
-            { borderRadius: theme.borderRadius.md },
+            { borderRadius: theme.borderRadius.sm },
           ]}
         />
       ) : null}
 
-      {/* Floating Vector Icon Pill */}
+      {/* Compact Vector Icon Pill */}
       <View
         style={[
           styles.iconOverlayBadge,
-          theme.shadows.sm,
           {
             backgroundColor: theme.colors.surface,
-            borderRadius: theme.borderRadius.sm,
+            borderRadius: theme.borderRadius.xs,
           },
         ]}>
         <Icon
           name={item.icon || 'stethoscope'}
-          size={isThreeCol ? 16 : 20}
+          size={isThreeCol ? 13 : 15}
           color={theme.colors.primary}
         />
       </View>
@@ -79,14 +78,14 @@ const ServiceCardMedia: React.FC<{
             {
               backgroundColor: theme.colors.accent,
               borderRadius: theme.borderRadius.xs,
-              paddingHorizontal: 6,
-              paddingVertical: 2,
+              paddingHorizontal: 5,
+              paddingVertical: 1,
             },
           ]}>
           <AppText
             variant="caption"
             color="textInverse"
-            weight="700"
+            weight="600"
             numberOfLines={1}>
             {item.promoBadge}
           </AppText>
@@ -101,14 +100,13 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
     const theme = useAppTheme();
     const { width } = useWindowDimensions();
 
-    // Respect explicit 2-column or 3-column layout from remote config, or fall back to responsive screen width
     const columns: 2 | 3 =
       section.columns === 2 || section.columns === 3
         ? section.columns
         : getServiceGridColumns(width);
 
     const isThreeCol = columns === 3;
-    const cardWidthPercent = isThreeCol ? '31.6%' : '48.2%';
+    const cardWidthPercent = isThreeCol ? '31.8%' : '48.6%';
 
     const validItems = Array.isArray(section.items)
       ? section.items.filter(
@@ -140,7 +138,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
             styles.grid,
             {
               paddingHorizontal: theme.spacing.md,
-              rowGap: theme.spacing.sm,
+              rowGap: theme.spacing.xs,
             },
           ]}>
           {validItems.map(item => (
@@ -156,22 +154,22 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                 {
                   width: cardWidthPercent,
                   backgroundColor: theme.colors.surface,
-                  borderRadius: theme.borderRadius.lg,
+                  borderRadius: theme.borderRadius.md,
                   borderColor: pressed
                     ? theme.colors.primary
                     : theme.colors.border,
-                  padding: isThreeCol ? theme.spacing.xs : theme.spacing.sm,
+                  padding: isThreeCol ? 6 : theme.spacing.sm,
                   opacity: pressed ? 0.92 : 1,
                 },
               ]}>
               <ServiceCardMedia item={item} isThreeCol={isThreeCol} />
 
               <AppText
-                variant={isThreeCol ? 'bodySmall' : 'subtitle'}
-                weight="700"
+                variant={isThreeCol ? 'caption' : 'bodySmall'}
+                weight="600"
                 style={{
-                  marginTop: theme.spacing.xs,
-                  minHeight: isThreeCol ? 38 : 42,
+                  marginTop: 5,
+                  minHeight: isThreeCol ? 28 : 32,
                 }}
                 numberOfLines={2}>
                 {item.name}
@@ -182,7 +180,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                   variant="caption"
                   color="textSecondary"
                   numberOfLines={1}
-                  style={{ marginTop: 2 }}>
+                  style={{ marginTop: 1 }}>
                   {item.durationLabel}
                 </AppText>
               ) : null}
@@ -191,16 +189,16 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                 style={[
                   styles.priceRow,
                   {
-                    marginTop: theme.spacing.xs,
-                    paddingTop: theme.spacing.xs,
+                    marginTop: 5,
+                    paddingTop: 5,
                     borderTopColor: theme.colors.border,
                   },
                 ]}>
                 <View style={{ flex: 1 }}>
                   <AppText
-                    variant={isThreeCol ? 'subtitle' : 'h3'}
+                    variant={isThreeCol ? 'bodySmall' : 'subtitle'}
                     color="primary"
-                    weight="700">
+                    weight="600">
                     {formatInr(item.priceInr)}
                   </AppText>
                   {item.originalPriceInr ? (
@@ -217,15 +215,15 @@ export const ServiceGrid: React.FC<ServiceGridProps> = React.memo(
                   style={[
                     styles.arrowCircle,
                     {
-                      width: isThreeCol ? 24 : 28,
-                      height: isThreeCol ? 24 : 28,
+                      width: isThreeCol ? 20 : 22,
+                      height: isThreeCol ? 20 : 22,
                       backgroundColor: theme.colors.primary,
                       borderRadius: theme.borderRadius.pill,
                     },
                   ]}>
                   <Icon
                     name="chevron-right"
-                    size={isThreeCol ? 13 : 15}
+                    size={12}
                     color={theme.colors.textInverse}
                   />
                 </View>
@@ -252,7 +250,7 @@ const styles = StyleSheet.create({
     width: '100%',
     overflow: 'hidden',
     justifyContent: 'space-between',
-    padding: 6,
+    padding: 4,
   },
   mediaImage: {
     position: 'absolute',
@@ -264,15 +262,15 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   iconOverlayBadge: {
-    width: 30,
-    height: 30,
+    width: 22,
+    height: 22,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-start',
   },
   promoBadge: {
     alignSelf: 'flex-end',
-    maxWidth: '90%',
+    maxWidth: '92%',
   },
   priceRow: {
     flexDirection: 'row',

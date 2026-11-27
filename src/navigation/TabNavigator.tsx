@@ -45,13 +45,13 @@ export const TabNavigator: React.FC = () => {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.border,
           borderTopWidth: 1,
-          height: 62 + Math.max(insets.bottom, 6),
-          paddingTop: 6,
-          paddingBottom: Math.max(insets.bottom, 8),
+          height: 52 + Math.max(insets.bottom, 4),
+          paddingTop: 4,
+          paddingBottom: Math.max(insets.bottom, 6),
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
+          fontSize: 11,
+          fontWeight: '500',
         },
       }}>
       {config.tabs.map(tab => {
@@ -65,8 +65,8 @@ export const TabNavigator: React.FC = () => {
             options={{
               tabBarLabel: resolveTabLabel(tab),
               tabBarAccessibilityLabel: resolveTabLabel(tab),
-              tabBarIcon: ({ color, size }) => (
-                <Icon name={tab.icon} size={size ?? 22} color={color} />
+              tabBarIcon: ({ color }) => (
+                <Icon name={tab.icon} size={18} color={color} />
               ),
             }}
           />

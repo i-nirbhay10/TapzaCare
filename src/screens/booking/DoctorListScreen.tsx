@@ -143,8 +143,8 @@ export const DoctorListScreen: React.FC<Props> = ({ navigation, route }) => {
                 style={[
                   styles.filterChip,
                   {
-                    minHeight: 38,
-                    paddingHorizontal: theme.spacing.md,
+                    minHeight: 30,
+                    paddingHorizontal: theme.spacing.sm,
                     borderRadius: theme.borderRadius.pill,
                     backgroundColor: isSelected
                       ? theme.colors.primary

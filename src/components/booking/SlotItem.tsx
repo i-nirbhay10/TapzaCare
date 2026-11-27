@@ -93,10 +93,10 @@ export const SlotItem: React.FC<SlotItemProps> = React.memo(
 
 const styles = StyleSheet.create({
   pill: {
-    width: '31%',
+    width: '31.5%',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   strikethrough: {
     textDecorationLine: 'line-through',

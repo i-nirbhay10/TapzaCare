@@ -47,27 +47,28 @@ export const OfferStrip: React.FC<OfferStripProps> = React.memo(
             style={[
               styles.iconBadge,
               {
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                borderRadius: theme.borderRadius.md,
+                backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                borderRadius: theme.borderRadius.sm,
                 marginRight: theme.spacing.sm,
               },
             ]}>
             <Icon
               name={rawItem.icon || 'shield'}
-              size={24}
+              size={18}
               color={theme.colors.textInverse}
             />
           </View>
 
           <View style={styles.textCol}>
-            <AppText variant="subtitle" color="textInverse" weight="700">
+            <AppText variant="bodySmall" color="textInverse" weight="600">
               {rawItem.title}
             </AppText>
             {rawItem.subtitle ? (
               <AppText
-                variant="bodySmall"
-                color="rgba(255, 255, 255, 0.9)"
-                style={{ marginTop: 2 }}>
+                variant="caption"
+                color="rgba(255, 255, 255, 0.88)"
+                numberOfLines={1}
+                style={{ marginTop: 1 }}>
                 {rawItem.subtitle}
               </AppText>
             ) : null}
@@ -76,15 +77,15 @@ export const OfferStrip: React.FC<OfferStripProps> = React.memo(
                 style={[
                   styles.codePill,
                   {
-                    backgroundColor: 'rgba(255, 255, 255, 0.22)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
                     borderRadius: theme.borderRadius.xs,
-                    paddingHorizontal: theme.spacing.xs,
-                    paddingVertical: 2,
-                    marginTop: theme.spacing.xs,
+                    paddingHorizontal: 6,
+                    paddingVertical: 1,
+                    marginTop: 4,
                   },
                 ]}>
-                <AppText variant="caption" color="textInverse" weight="700">
-                  USE CODE: {rawItem.code}
+                <AppText variant="caption" color="textInverse" weight="600">
+                  CODE: {rawItem.code}
                 </AppText>
               </View>
             ) : null}
@@ -94,16 +95,15 @@ export const OfferStrip: React.FC<OfferStripProps> = React.memo(
             <View
               style={[
                 styles.ctaPill,
-                theme.shadows.sm,
                 {
                   backgroundColor: theme.colors.surface,
                   borderRadius: theme.borderRadius.pill,
                   paddingHorizontal: theme.spacing.sm,
-                  paddingVertical: theme.spacing.xs,
+                  paddingVertical: 4,
                   marginLeft: theme.spacing.xs,
                 },
               ]}>
-              <AppText variant="label" color="primary" weight="700">
+              <AppText variant="caption" color="primary" weight="600">
                 {rawItem.ctaLabel}
               </AppText>
             </View>
@@ -120,8 +120,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconBadge: {
-    width: 46,
-    height: 46,
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   ctaPill: {
-    minHeight: 38,
+    minHeight: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },

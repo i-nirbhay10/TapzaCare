@@ -43,10 +43,10 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           {
             backgroundColor: theme.colors.surfaceSubtle,
             borderRadius: theme.borderRadius.pill,
-            marginBottom: theme.spacing.md,
+            marginBottom: theme.spacing.sm,
           },
         ]}>
-        <Icon name={icon} size={28} color={theme.colors.primary} />
+        <Icon name={icon} size={20} color={theme.colors.primary} />
       </View>
 
       <AppText variant="h3" align="center">
@@ -54,13 +54,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       </AppText>
 
       <AppText
-        variant="body"
+        variant="bodySmall"
         color="textSecondary"
         align="center"
         style={{
-          marginTop: theme.spacing.xs,
+          marginTop: 4,
           marginBottom:
-            actionLabel && onActionPress ? theme.spacing.lg : 0,
+            actionLabel && onActionPress ? theme.spacing.md : 0,
         }}>
         {message}
       </AppText>
@@ -70,6 +70,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           label={actionLabel}
           onPress={onActionPress}
           variant="outline"
+          size="sm"
         />
       ) : null}
     </View>
@@ -83,8 +84,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   iconCircle: {
-    width: 60,
-    height: 60,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },

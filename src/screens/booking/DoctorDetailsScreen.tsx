@@ -394,7 +394,7 @@ export const DoctorDetailsScreen: React.FC<Props> = ({
           label={t.doctors.chooseSlot}
           onPress={handleOpenSlotSheet}
           variant="primary"
-          size="lg"
+          size="md"
           rightIcon="calendar"
           testID="open-slot-sheet-button"
         />
@@ -436,12 +436,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   avatar: {
-    width: 84,
-    height: 84,
+    width: 60,
+    height: 60,
   },
   avatarFallback: {
-    width: 84,
-    height: 84,
+    width: 60,
+    height: 60,
     alignItems: 'center',
     justifyContent: 'center',
   },

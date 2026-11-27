@@ -58,16 +58,16 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
               style={[
                 styles.dateCard,
                 {
-                  minWidth: 74,
-                  minHeight: 84,
+                  minWidth: 54,
+                  minHeight: 62,
                   borderRadius: theme.borderRadius.md,
                   backgroundColor: bgColor,
                   borderColor: isSelected
                     ? theme.colors.primary
                     : theme.colors.border,
                   opacity: isDisabled ? 0.55 : 1,
-                  paddingVertical: theme.spacing.sm,
-                  paddingHorizontal: theme.spacing.sm,
+                  paddingVertical: theme.spacing.xs,
+                  paddingHorizontal: theme.spacing.xs,
                 },
               ]}>
               <AppText
@@ -79,13 +79,13 @@ export const DateSelector: React.FC<DateSelectorProps> = ({
                       ? 'textInverse'
                       : 'textSecondary'
                 }
-                weight="600">
+                weight="500">
                 {item.dayShort}
               </AppText>
               <AppText
-                variant="h2"
+                variant="h3"
                 color={textColor}
-                style={{ marginVertical: 2 }}>
+                style={{ marginVertical: 1 }}>
                 {item.dayNumber}
               </AppText>
               <AppText
@@ -111,6 +111,6 @@ const styles = StyleSheet.create({
   dateCard: {
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
 });

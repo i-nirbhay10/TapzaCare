@@ -1,12 +1,12 @@
 import { Dimensions } from 'react-native';
 
 export const DIMENSIONS = {
-  minTouchTarget: 48, // Exceeds 44pt accessibility requirement for older patients
-  headerExpandedHeight: 132,
-  headerCollapsedHeight: 68,
-  headerScrollDistance: 64,
-  cardMaxWidth: 520,
-  threeColumnBreakpoint: 420,
+  minTouchTarget: 36,
+  headerExpandedHeight: 92,
+  headerCollapsedHeight: 52,
+  headerScrollDistance: 44,
+  cardMaxWidth: 500,
+  threeColumnBreakpoint: 410,
 } as const;
 
 export function getScreenDimensions(): { width: number; height: number } {

@@ -30,8 +30,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       style={[
         styles.container,
         {
-          paddingTop: Math.max(insets.top, theme.spacing.sm),
-          paddingBottom: theme.spacing.sm,
+          paddingTop: Math.max(insets.top, theme.spacing.xs),
+          paddingBottom: theme.spacing.xs,
           paddingHorizontal: theme.spacing.md,
           backgroundColor: theme.colors.surface,
           borderBottomColor: theme.colors.border,
@@ -46,8 +46,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             style={[
               styles.iconButton,
               {
-                minWidth: theme.dimensions.minTouchTarget,
-                minHeight: theme.dimensions.minTouchTarget,
+                width: 34,
+                height: 34,
                 borderRadius: theme.borderRadius.sm,
                 backgroundColor: theme.colors.surfaceSubtle,
                 marginRight: theme.spacing.sm,
@@ -55,7 +55,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             ]}>
             <Icon
               name="chevron-left"
-              size={22}
+              size={18}
               color={theme.colors.textPrimary}
             />
           </Pressable>
@@ -67,7 +67,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           </AppText>
           {subtitle ? (
             <AppText
-              variant="bodySmall"
+              variant="caption"
               color="textSecondary"
               numberOfLines={1}>
               {subtitle}
@@ -83,14 +83,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             style={[
               styles.iconButton,
               {
-                minWidth: theme.dimensions.minTouchTarget,
-                minHeight: theme.dimensions.minTouchTarget,
+                width: 34,
+                height: 34,
                 borderRadius: theme.borderRadius.sm,
                 backgroundColor: theme.colors.surfaceSubtle,
                 marginLeft: theme.spacing.sm,
               },
             ]}>
-            <Icon name={rightIcon} size={20} color={theme.colors.primary} />
+            <Icon name={rightIcon} size={17} color={theme.colors.primary} />
           </Pressable>
         ) : null}
       </View>
@@ -105,6 +105,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: 40,
   },
   iconButton: {
     alignItems: 'center',

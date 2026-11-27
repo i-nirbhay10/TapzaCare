@@ -164,7 +164,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = React.memo(
             label={t.bookAppointment}
             onPress={() => onPress(doctor.id)}
             variant="primary"
-            size="md"
+            size="sm"
             rightIcon="chevron-right"
             testID={`doctor-book-btn-${doctor.id}`}
           />
@@ -183,12 +183,12 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   avatar: {
-    width: 72,
-    height: 72,
+    width: 52,
+    height: 52,
   },
   avatarFallback: {
-    width: 72,
-    height: 72,
+    width: 52,
+    height: 52,
     alignItems: 'center',
     justifyContent: 'center',
   },

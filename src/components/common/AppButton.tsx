@@ -83,20 +83,16 @@ export const AppButton: React.FC<AppButtonProps> = ({
     return theme.colors.textInverse;
   };
 
-  const minHeight =
-    size === 'lg'
-      ? 54
-      : size === 'sm'
-        ? theme.dimensions.minTouchTarget
-        : 50;
+  const minHeight = size === 'lg' ? 40 : size === 'sm' ? 32 : 36;
 
   const paddingHorizontal =
     size === 'lg'
-      ? theme.spacing.xl
+      ? theme.spacing.lg
       : size === 'sm'
-        ? theme.spacing.md
-        : theme.spacing.lg;
+        ? theme.spacing.sm
+        : theme.spacing.md;
 
+  const iconSize = size === 'sm' ? 13 : 15;
   const textColor = getTextColor();
 
   return (
@@ -115,14 +111,14 @@ export const AppButton: React.FC<AppButtonProps> = ({
           paddingHorizontal,
           borderRadius: theme.borderRadius.md,
           backgroundColor: getBackgroundColor(pressed),
-          borderWidth: variant === 'outline' ? 1.5 : 0,
+          borderWidth: variant === 'outline' ? 1 : 0,
           borderColor:
             variant === 'outline'
               ? isDisabled
                 ? theme.colors.border
                 : theme.colors.primary
               : 'transparent',
-          opacity: pressed && !isDisabled ? 0.92 : 1,
+          opacity: pressed && !isDisabled ? 0.9 : 1,
         },
         fullWidth && styles.fullWidth,
         style,
@@ -142,20 +138,22 @@ export const AppButton: React.FC<AppButtonProps> = ({
           {leftIcon ? (
             <Icon
               name={leftIcon}
-              size={18}
+              size={iconSize}
               color={textColor}
               style={{ marginRight: theme.spacing.xs }}
             />
           ) : null}
-          <AppText variant="button" color={textColor}>
+          <AppText
+            variant={size === 'sm' ? 'label' : 'button'}
+            color={textColor}>
             {label}
           </AppText>
           {rightIcon ? (
             <Icon
               name={rightIcon}
-              size={18}
+              size={iconSize}
               color={textColor}
-              style={{ marginLeft: theme.spacing.xs }}
+              style={{ marginLeft: theme.spacing.xxs }}
             />
           ) : null}
         </View>

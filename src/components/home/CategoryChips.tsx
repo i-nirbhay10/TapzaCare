@@ -68,7 +68,7 @@ export const CategoryChips: React.FC<CategoryChipsProps> = React.memo(
           keyExtractor={item => item.id}
           contentContainerStyle={{
             paddingHorizontal: theme.spacing.md,
-            gap: theme.spacing.sm,
+            gap: theme.spacing.xs,
           }}
           renderItem={({ item }) => {
             const isActive = item.id === activeChipId;
@@ -82,11 +82,9 @@ export const CategoryChips: React.FC<CategoryChipsProps> = React.memo(
                 accessibilityState={{ selected: isActive }}
                 style={({ pressed }) => [
                   styles.chip,
-                  isActive ? theme.shadows.md : theme.shadows.sm,
                   {
-                    minHeight: theme.dimensions.minTouchTarget,
-                    paddingHorizontal: theme.spacing.md,
-                    paddingVertical: theme.spacing.xs,
+                    height: 32,
+                    paddingHorizontal: theme.spacing.sm,
                     borderRadius: theme.borderRadius.pill,
                     backgroundColor: isActive
                       ? theme.colors.primary
@@ -103,15 +101,15 @@ export const CategoryChips: React.FC<CategoryChipsProps> = React.memo(
                     styles.iconCircle,
                     {
                       backgroundColor: isActive
-                        ? 'rgba(255, 255, 255, 0.22)'
+                        ? 'rgba(255, 255, 255, 0.2)'
                         : theme.colors.surface,
                       borderRadius: theme.borderRadius.pill,
-                      marginRight: theme.spacing.xs,
+                      marginRight: 5,
                     },
                   ]}>
                   <Icon
                     name={item.icon || 'stethoscope'}
-                    size={18}
+                    size={13}
                     color={
                       isActive ? theme.colors.textInverse : theme.colors.primary
                     }
@@ -119,9 +117,9 @@ export const CategoryChips: React.FC<CategoryChipsProps> = React.memo(
                 </View>
 
                 <AppText
-                  variant="subtitle"
+                  variant="bodySmall"
                   color={isActive ? 'textInverse' : 'textPrimary'}
-                  weight={isActive ? '700' : '600'}>
+                  weight={isActive ? '600' : '500'}>
                   {item.label}
                 </AppText>
 
@@ -134,15 +132,15 @@ export const CategoryChips: React.FC<CategoryChipsProps> = React.memo(
                           ? theme.colors.surface
                           : theme.colors.accent,
                         borderRadius: theme.borderRadius.pill,
-                        marginLeft: theme.spacing.xs,
-                        paddingHorizontal: 7,
-                        paddingVertical: 2,
+                        marginLeft: 5,
+                        paddingHorizontal: 5,
+                        paddingVertical: 1,
                       },
                     ]}>
                     <AppText
                       variant="caption"
                       color={isActive ? 'primary' : 'textInverse'}
-                      weight="700">
+                      weight="600">
                       {item.badge}
                     </AppText>
                   </View>
@@ -160,11 +158,11 @@ const styles = StyleSheet.create({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   iconCircle: {
-    width: 32,
-    height: 32,
+    width: 22,
+    height: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
